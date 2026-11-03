@@ -2,5 +2,5 @@
    例：https://abcdxyz.supabase.co/storage/v1/object/public/showcase-videos/
    這裡只放公開資訊，不可放 service_role 金鑰。 */
 window.SITE = {
-  videoBase: '',
+  videoBase: 'https://uwctzrielrymelovnabg.supabase.co/storage/v1/object/public/mg-video/',
 };
