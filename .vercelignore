@@ -1,0 +1,13 @@
+out
+tools
+skill
+node_modules
+*.bak.json
+assets/favorites.json
+assets/videos/config.json
+assets/img/raw
+assets/img/gen_all.sh
+啟動網站.bat
+建置與開發文件.md
+README_使用說明.md
+部署說明.md

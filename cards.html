@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圖解模板</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/videos.css">
+<link rel="stylesheet" href="css/cards.css">
+</head>
+<body class="cpage">
+
+<nav class="sitenav">
+  <div class="sitenav-in">
+    <a class="brand" href="intro.html">Daniel_7390 AI 動態設計<b>分享</b></a>
+    <a href="intro.html">MG動態介紹</a>
+    <a href="agent.html">AI Agent</a>
+    <a href="index.html">效果範例</a>
+    <a href="cards.html" class="on">圖解模板</a>
+    <a href="workshop.html">實操教學</a>
+    <a href="videos.html">範例影片</a>
+    <a href="faq.html">常見問題</a>
+    <span class="grow"></span>
+  </div>
+</nav>
+
+<header class="chero">
+  <div class="wrap">
+    <div class="eyebrow">單張圖解・透明 PNG・即時修改</div>
+    <h1>圖解模板</h1>
+    <p>名牌、經文卡、金句卡（9 款）、流程圖、對照圖、時間軸、聖經地圖。<b>改字、換節目風格，幾秒內輸出透明底 PNG</b>，直接拖進 Premiere、剪映、簡報或社群貼文。</p>
+  </div>
+</header>
+
+<div class="ctabs"><div class="ctabs-in" id="tabs"></div></div>
+
+<main class="ed">
+  <section class="stagecol">
+    <div class="stagebar">
+      <span id="tplDesc"></span>
+      <span class="grow"></span>
+      <label>預覽底 <select id="bgSel"></select></label>
+    </div>
+    <div class="stage" id="stage"><canvas id="cv"></canvas></div>
+    <div class="stagefoot"><span id="sizeInfo"></span><span>預覽底只用來看效果，輸出的 PNG 不含預覽底（滿版背景款式除外）。</span></div>
+  </section>
+
+  <aside class="cpanel">
+    <div class="sec">
+      <h3>節目風格</h3>
+      <div class="fld"><select id="preset"></select><div class="swatch" id="swatch"></div></div>
+      <div class="row2">
+        <div class="fld"><label>字型</label><select id="font"></select></div>
+        <div class="fld"><label>畫面比例</label><select id="frame"></select></div>
+      </div>
+    </div>
+    <div class="sec">
+      <h3>內容</h3>
+      <div id="fields"></div>
+    </div>
+    <div class="sec">
+      <h3>輸出</h3>
+      <div class="row2">
+        <div class="fld"><label>範圍</label><select id="crop"><option value="full">滿版畫面（直接放時間軸）</option><option value="crop">只裁切物件</option></select></div>
+        <div class="fld"><label>倍率</label><select id="scale"><option value="1">1×</option><option value="2">2×（高解析）</option></select></div>
+      </div>
+      <div class="btns">
+        <button class="btn primary" id="dl">⬇ 下載 PNG</button>
+        <button class="btn" id="cp">複製到剪貼簿</button>
+        <button class="btn" id="batch" hidden>批次輸出…</button>
+        <button class="btn" id="play" hidden>▶ 播放動態</button>
+        <button class="btn" id="rec" hidden>⏺ 錄透明 WebM</button>
+        <button class="btn ghost" id="reset">重設此模板</button>
+      </div>
+      <p class="hint" id="hint"></p>
+      <p class="hint warn" id="warn"></p>
+      <details class="extra" id="extra" hidden><summary>可用的地名（點開）</summary><div id="extraBody"></div></details>
+    </div>
+  </aside>
+</main>
+
+<dialog id="batchDlg">
+  <form method="dialog">
+    <h3>批次輸出</h3>
+    <p id="batchHint"></p>
+    <textarea id="batchText" rows="9"></textarea>
+    <div class="btns"><button class="btn primary" id="batchGo" value="go">輸出 PNG</button><button class="btn" value="cancel">取消</button></div>
+    <p class="hint">瀏覽器若詢問「允許下載多個檔案」，請按允許。</p>
+  </form>
+</dialog>
+
+<section class="lib" id="lib">
+  <div class="lib-in">
+    <h2>節目插圖素材庫 <small id="libCount"></small></h2>
+    <p>依各節目風格用 Codex 生成的去背物件（PNG，透明底）。<b>點縮圖</b>套用到「素材卡」：可放字的物件當底板，其他當裝飾；按 ⬇ 下載原始 PNG，可直接放進剪映、Premiere 或 MG 動畫做動態。</p>
+    <div id="libBody"></div>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+<footer class="foot"><div class="wrap">AI 動態設計分享 · 圖解模板 · 全部在瀏覽器本機繪製，不上傳</div></footer>
+<script src="js/map-data.js"></script>
+<script src="js/cards_more.js"></script>
+<script src="assets/materials/manifest.js"></script>
+<script src="js/cards_material.js"></script>
+<script src="js/cards.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOODTV 節目動態設計展示</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/videos.css">
+</head>
+<body>
+
+<nav class="sitenav">
+  <div class="sitenav-in">
+    <a class="brand" href="intro.html">Daniel_7390 AI 動態設計<b>分享</b></a>
+    <a href="intro.html">MG動態介紹</a>
+    <a href="agent.html">AI Agent</a>
+    <a href="index.html" class="on">效果範例</a>
+    <a href="cards.html">圖解模板</a>
+    <a href="workshop.html">實操教學</a>
+    <a href="videos.html">範例影片</a>
+    <a href="faq.html">常見問題</a>
+    <span class="grow"></span>
+    <a href="#favSec" class="navfav" id="navFav" title="我選的效果（S 鍵可在播放器內加入）">★ 我的精選 <b id="navFavN">0</b></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">GOOD TV × AI Agent × GSAP + PixiJS</div>
+    <h1>節目動態設計展示</h1>
+    <p class="lead">電視節目常用的側標、姓名標、字卡、圖表、效果字、經文卡、動態歌詞、片尾名單……<br>
+      這裡每一個都是<b>可以直接播放、改字、換配色</b>的實際範例，並附上<b>可複製的提示詞</b>，交給 AI 就能重做。</p>
+    <div class="stats">
+      <div><b id="statDemos">—</b><span>個可播放範例</span></div>
+      <div><b id="statCats">—</b><span>大類</span></div>
+      <div><b id="statThemes">—</b><span>種節目配色</span></div>
+      <div><b>透明</b><span>可輸出 Alpha 影片</span></div>
+    </div>
+    <div class="hero-btns">
+      <a class="btn primary" href="#gallery">開始瀏覽範例</a>
+      <a class="btn" href="#imageflow">AI 生圖怎麼動起來</a>
+      <a class="btn" href="#reuse">提示詞與 Skill</a>
+      <a class="btn" href="videos.html">▶ 範例影片</a>
+    </div>
+  </div>
+  <canvas id="heroFx" aria-hidden="true"></canvas>
+</header>
+
+<nav class="catbar" id="catbar">
+  <div class="catbar-in">
+    <div class="chips" id="chips"></div>
+    <input id="search" type="search" placeholder="搜尋效果，例如：經文、姓名標、粒子">
+  </div>
+</nav>
+
+<section class="howto">
+  <div class="wrap howto-grid">
+    <div><span class="n">1</span><b>點任一張卡片</b>開啟播放器，全螢幕觀看、拖曳時間軸。</div>
+    <div><span class="n">2</span><b>直接改字、換節目配色與背景</b>，畫面馬上更新——「改一個字不用重做」。</div>
+    <div><span class="n">3</span><b>複製提示詞</b>交給 Claude／Codex，或用 Skill 與渲染工具輸出成影片。</div>
+  </div>
+</section>
+
+<section id="favSec" class="wrap favsec">
+  <div class="fav-head">
+    <h2>★ 我的精選 <small id="favSub">要向大家講解的效果</small></h2>
+    <div class="fav-actions">
+      <button class="fbtn primary" id="favPlay">▶ 開始講解</button>
+      <button class="fbtn" id="favCopy">複製講解清單</button>
+      <button class="fbtn" id="favClear">清空</button>
+    </div>
+  </div>
+  <div id="favEmpty" class="fav-empty">還沒有精選。在下面任一張卡片右上角按 <b>☆</b>，或在播放器按上方的 <b>☆ 收藏</b>（快捷鍵 S），就會出現在這裡。<br>可調整講解順序、寫備註，按「開始講解」會依序只播放精選的效果。</div>
+  <div id="favGrid" class="fav-grid"></div>
+</section>
+
+<main id="gallery" class="wrap"></main>
+
+<section id="imageflow" class="band">
+  <div class="wrap">
+    <h2>AI 生圖 × 動態：圖片怎麼動起來</h2>
+    <p class="sec-lead">不是每個畫面都要用程式畫。AI 生成的插畫、角色、效果字，經過「素材表 → 去背 → 切割 → 動態」四步，就能變成會動的 MG 元素。本頁「AI 生圖 × 動態」分類的範例全部使用已生成的素材，沒有重新生圖。</p>
+    <ol class="flow">
+      <li><b>素材表生圖</b><span>一張圖放 6–10 個物件，純綠 #00FF00 背景，省 9 成生圖次數。</span></li>
+      <li><b>綠幕去背</b><span>Python 做 chroma key＋邊緣去溢色，或在瀏覽器即時用 Shader 去背。</span></li>
+      <li><b>連通區域切割</b><span>自動切出每個物件，存成透明 PNG；角色連續動作轉成透明 WebP 循環。</span></li>
+      <li><b>GSAP + PixiJS 動態</b><span>彈跳進場、紙片定格、呼吸待機、逐格換姿勢、視差推拉。</span></li>
+    </ol>
+    <div class="flow-row" id="flowRow"></div>
+  </div>
+</section>
+
+<section id="reuse" class="band alt">
+  <div class="wrap">
+    <h2>提示詞與 Skill：讓 AI 照著做</h2>
+    <div class="reuse-grid">
+      <article class="panel">
+        <h3>① 每個範例的提示詞</h3>
+        <p>播放器右側「提示詞」分頁會依<b>目前輸入的文字、配色、字型</b>即時產生完整提示詞（用途、規格、內容、動態設計、技術要求），按一下就複製。素材類範例另附<b>生圖提示詞</b>。</p>
+      </article>
+      <article class="panel">
+        <h3>② 通用提示詞（新效果）</h3>
+        <p>想做本頁沒有的效果時，複製這段，把【】內換掉：</p>
+        <pre class="code" id="masterPrompt"></pre>
+        <button class="btn small" data-copy="masterPrompt">複製通用提示詞</button>
+      </article>
+      <article class="panel">
+        <h3>③ Skill：goodtv-mg-effects</h3>
+        <p>本網站的引擎、全部範例與渲染工具整理成一個 Claude Code Skill。說「用 goodtv-mg-effects 做一個○○姓名標」就會沿用同一套引擎與規格製作。</p>
+        <pre class="code">skill/goodtv-mg-effects/SKILL.md</pre>
+        <p>輸出成影片（透明 MOV 或 MP4）：</p>
+        <pre class="code" id="renderCmd">node tools/render.mjs lower-third --alpha
+node tools/render.mjs scripture-card --mp4 --bg studio
+node tools/render.mjs lower-third --set name=王小明 --set title=GOOD TV 記者 --theme kingdom</pre>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="tech" class="band">
+  <div class="wrap">
+    <h2>技術、授權與輸出</h2>
+    <div class="tech-grid">
+      <div class="panel"><h3>GSAP 3</h3><p>時間軸動畫引擎。自 2025 年起連同 SplitText、MorphSVG 等外掛全部免費，可商用。負責「什麼時間、什麼東西、怎麼動」。</p></div>
+      <div class="panel"><h3>PixiJS 8</h3><p>WebGL 2D 繪圖引擎，MIT 授權。負責文字、圖形、圖片、粒子、濾鏡與 Shader，大量物件也能流暢播放。</p></div>
+      <div class="panel"><h3>逐格渲染</h3><p>每個範例都是「時間 t → 畫面」，無頭瀏覽器逐格截圖，輸出 1920×1080 29.97fps，結果每次都一樣。</p></div>
+      <div class="panel"><h3>輸出格式</h3><p>透明：ProRes 4444／QuickTime Animation MOV（Premiere、剪映可用）。不透明：H.264 MP4。網頁上也可直接錄成透明 WebM 或存 PNG。</p></div>
+    </div>
+    <p class="note">節目配色取自 GOODTV 官網各節目主視覺的色調；角色為依節目風格繪製的示意插畫，非真人肖像。本頁為內部提案用，只在本機開啟。</p>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">GOODTV 節目動態設計展示 · 本機版 · <span id="buildInfo"></span></div></footer>
+
+<!-- ================= 播放器 ================= -->
+<div id="viewer" class="viewer" hidden>
+  <div class="v-top">
+    <button class="icon" id="vClose" title="關閉（Esc）">✕</button>
+    <div class="v-title"><span id="vCat"></span><b id="vName"></b></div>
+    <button class="icon favbtn" id="vFav" title="收藏／取消收藏（S）">☆</button>
+    <div class="v-nav"><span id="vList" class="vlist" hidden></span><button class="icon" id="vPrev" title="上一個（←）">‹</button><span id="vIdx"></span><button class="icon" id="vNext" title="下一個（→）">›</button></div>
+  </div>
+  <div class="v-body">
+    <div class="v-stage-col">
+      <div class="v-stage" id="vStage">
+        <div class="v-bg" id="vBg"></div>
+        <div class="v-canvas" id="vCanvas"></div>
+        <div class="v-safe" id="vSafe" hidden><i></i></div>
+        <div class="v-loading" id="vLoading">載入中…</div>
+      </div>
+      <div class="v-ctrl">
+        <button class="icon play" id="vPlay" title="播放／暫停（空白鍵）">❚❚</button>
+        <button class="icon" id="vReplay" title="從頭播放（R）">↺</button>
+        <input type="range" id="vScrub" min="0" max="1000" value="0">
+        <span class="v-time" id="vTime">0.0 / 0.0</span>
+        <select id="vSpeed" title="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        <label class="tg"><input type="checkbox" id="vLoop" checked>循環</label>
+        <label class="tg"><input type="checkbox" id="vSafeTg">安全框</label>
+        <button class="icon" id="vFull" title="全螢幕（F）">⛶</button>
+      </div>
+    </div>
+    <aside class="v-side">
+      <div class="tabs" id="vTabs">
+        <button data-tab="edit" class="on">調整</button>
+        <button data-tab="prompt">提示詞</button>
+        <button data-tab="code">程式碼</button>
+        <button data-tab="info">說明</button>
+      </div>
+      <div class="tab" data-pane="edit">
+        <p class="v-sub" id="vSub"></p>
+        <div id="vFields"></div>
+        <div class="grp">
+          <div class="lbl">節目配色<select id="vTheme" hidden></select><div id="themeDD" class="dd"></div></div>
+          <div class="swatch" id="vSwatch"></div>
+          <label>字型<select id="vFont"></select></label>
+          <label>背景
+            <select id="vBgSel"></select>
+          </label>
+        </div>
+        <div class="grp export">
+          <b class="ex-title">輸出影片（給 Premiere／剪映）</b>
+          <select id="vFmt">
+            <option value="prores">透明 MOV・ProRes 4444（Premiere 建議）</option>
+            <option value="qtrle">透明 MOV・QuickTime Animation（檔案較小）</option>
+            <option value="mp4">MP4・含目前背景（不透明）</option>
+          </select>
+          <button class="btn small primary" id="vMov">⬇ 輸出透明 MOV</button>
+          <div class="rprog" id="vProg" hidden><div class="rbar"><i></i></div><span></span></div>
+          <p class="hint">依目前的文字、配色、字型逐格渲染成 1920×1080 29.97fps；完成後自動下載，檔案也會存在 <code>out/exports</code>。</p>
+        </div>
+        <div class="grp row">
+          <button class="btn small" id="vShot">存 PNG</button>
+          <button class="btn small" id="vRec">錄製透明 WebM（預覽用）</button>
+        </div>
+        <p class="hint">背景只是預覽用，動畫本身是透明的，輸出後可以直接疊在節目上。</p>
+      </div>
+      <div class="tab" data-pane="prompt" hidden>
+        <p class="hint">依目前的文字、配色、字型產生。複製後貼給 Claude Code 或 Codex。</p>
+        <pre class="code tall" id="vPrompt"></pre>
+        <button class="btn small primary" data-copy="vPrompt">複製提示詞</button>
+        <div id="vImgPromptBox" hidden>
+          <h4>生圖提示詞（素材表）</h4>
+          <pre class="code" id="vImgPrompt"></pre>
+          <button class="btn small" data-copy="vImgPrompt">複製生圖提示詞</button>
+        </div>
+      </div>
+      <div class="tab" data-pane="code" hidden>
+        <p class="hint">這個範例的完整程式（搭配 <code>js/core.js</code> 的 helper）。可修改文字都在 <code>f</code> 物件裡。</p>
+        <pre class="code tall" id="vCode"></pre>
+        <button class="btn small" data-copy="vCode">複製程式碼</button>
+      </div>
+      <div class="tab" data-pane="info" hidden>
+        <dl class="info" id="vInfo"></dl>
+      </div>
+    </aside>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/vendor/pixi.min.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/site-fx.js"></script>
+<script src="js/vendor/three-0.149.0.min.js"></script>
+<script src="js/vendor/matter-0.19.0.min.js"></script>
+<script src="js/world-land.js"></script>
+<script src="js/core.js"></script>
+<script src="js/demos/brand.js"></script>
+<script src="js/demos/people.js"></script>
+<script src="js/demos/cards.js"></script>
+<script src="js/demos/charts.js"></script>
+<script src="js/demos/fx.js"></script>
+<script src="js/demos/bible.js"></script>
+<script src="js/demos/music.js"></script>
+<script src="js/demos/credits.js"></script>
+<script src="js/demos/ambient.js"></script>
+<script src="js/demos/image_prompts.js"></script>
+<script src="js/demos/image.js"></script>
+<script src="js/demos/social.js"></script>
+<script src="js/demos/more.js"></script>
+<script src="js/demos/three_matter.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# 輸出與工作暫存（影片、檢查圖），不進版控
+out/
+node_modules/
+assets/img/raw/
+*.bak.json
+*.pre-*.json
+# 個人資料：精選與本機影片路徑
+assets/favorites.json
+assets/videos/config.json

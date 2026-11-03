@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/videos.css">
+<link rel="stylesheet" href="css/agent.css">
+</head>
+<body class="apage">
+
+<nav class="sitenav">
+  <div class="sitenav-in">
+    <a class="brand" href="intro.html">Daniel_7390 AI 動態設計<b>分享</b></a>
+    <a href="intro.html">MG動態介紹</a>
+    <a href="agent.html" class="on">AI Agent</a>
+    <a href="index.html">效果範例</a>
+    <a href="cards.html">圖解模板</a>
+    <a href="workshop.html">實操教學</a>
+    <a href="videos.html">範例影片</a>
+    <a href="faq.html">常見問題</a>
+    <span class="grow"></span>
+  </div>
+</nav>
+
+<main class="awrap">
+  <div class="ahead">
+    <div>
+      <div class="eyebrow">影片前期到後期，由 AI Agent 統籌</div>
+      <h1>AI Agent：影片的總指揮</h1>
+    </div>
+    <p>約 90 秒、含旁白的網頁動畫。空白鍵播放／暫停，← → 切換場景，F 全螢幕。</p>
+  </div>
+
+  <div class="astage" id="stage">
+    <canvas id="agCv"></canvas>
+    <div class="sub" id="sub" hidden></div>
+    <button class="poster" id="poster" aria-label="播放"><span>▶</span><em>點擊播放（含旁白）</em></button>
+  </div>
+
+  <div class="ctl">
+    <button class="cbtn" id="bPlay" title="播放／暫停（空白鍵）">▶</button>
+    <button class="cbtn" id="bPrev" title="上一個場景（←）">⏮</button>
+    <button class="cbtn" id="bNext" title="下一個場景（→）">⏭</button>
+    <span class="time" id="time">0:00 / 1:29</span>
+    <div class="bar" id="bar"><i id="barFill"></i></div>
+    <button class="cbtn tg on" id="bSub" title="字幕（C）">字幕</button>
+    <button class="cbtn" id="bMute" title="靜音（M）">🔊</button>
+    <button class="cbtn" id="bFull" title="全螢幕（F）">⛶</button>
+  </div>
+  <div class="scn" id="scenes"></div>
+
+  <details class="script" id="script">
+    <summary>旁白腳本（對應場景與時間）</summary>
+    <div id="scriptBody"></div>
+  </details>
+</main>
+
+<audio id="agAudio" preload="auto"></audio>
+<footer class="foot"><div class="wrap">AI 動態設計分享 · AI Agent · 動畫以 GSAP＋PixiJS 即時繪製，配音為 Gemini 3.8 Flash TTS</div></footer>
+<script src="js/vendor/pixi.min.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/agent.js"></script>
+</body>
+</html>

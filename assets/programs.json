@@ -1,0 +1,320 @@
+[
+ {
+  "key": "kingdom",
+  "id": 8174,
+  "pre": "國度視野",
+  "name": "好消息會客室",
+  "sub": "",
+  "chips": [
+   "國度視野",
+   "好消息",
+   "會客室"
+  ],
+  "hosts": [
+   "kou"
+  ],
+  "font": [
+   "TaipeiSansTC",
+   700
+  ],
+  "bg": [
+   "1450B8",
+   "2F86E8"
+  ],
+  "accent": "BFE3FF",
+  "ink": "FFFFFF",
+  "motif": "globe",
+  "say": "國度視野，好消息會客室。在會客室裡，和來賓輕鬆說說好消息。"
+ },
+ {
+  "key": "abundant",
+  "id": 764,
+  "pre": "",
+  "name": "豐盛人生",
+  "sub": "ENJOYING EVERYDAY LIFE",
+  "chips": [],
+  "hosts": [
+   "joyce"
+  ],
+  "font": [
+   "GenYoMinTW",
+   700
+  ],
+  "bg": [
+   "F26B5B",
+   "B92D3B"
+  ],
+  "accent": "FFE2B8",
+  "ink": "FFFFFF",
+  "motif": "ribbon",
+  "say": "豐盛人生，英文是享受每一天。用溫暖的明體和珊瑚紅，帶出生活的力量。"
+ },
+ {
+  "key": "goal",
+  "id": 782,
+  "pre": "",
+  "name": "奔向標竿",
+  "sub": "With Pastor Rick Warren",
+  "chips": [],
+  "hosts": [
+   "rick"
+  ],
+  "font": [
+   "MaokenAssortedSansTC",
+   400
+  ],
+  "bg": [
+   "2B86BE",
+   "86CBEA"
+  ],
+  "accent": "FFFFFF",
+  "ink": "FFFFFF",
+  "motif": "track",
+  "say": "奔向標竿，用跑道和旗幟，把向著目標前進的畫面動起來。"
+ },
+ {
+  "key": "winner",
+  "id": 781,
+  "pre": "",
+  "name": "生命的贏家",
+  "sub": "",
+  "chips": [
+   "信心",
+   "盼望",
+   "得勝"
+  ],
+  "hosts": [
+   "joel"
+  ],
+  "font": [
+   "GenSekiGothicTW",
+   700
+  ],
+  "bg": [
+   "07070C",
+   "23233A"
+  ],
+  "accent": "F5C542",
+  "ink": "FFFFFF",
+  "motif": "stars",
+  "say": "生命的贏家，黑底金字，配上聚光燈和星星，像頒獎一樣有力量。"
+ },
+ {
+  "key": "blog",
+  "id": 801,
+  "pre": "",
+  "name": "真情部落格",
+  "sub": "",
+  "chips": [
+   "見證",
+   "故事",
+   "生命"
+  ],
+  "hosts": [
+   "zhenqing"
+  ],
+  "font": [
+   "LXGWWenKaiTC",
+   500
+  ],
+  "bg": [
+   "F9D3A0",
+   "EBA55E"
+  ],
+  "accent": "B3282D",
+  "ink": "5A1E1E",
+  "motif": "cards",
+  "say": "真情部落格，用手寫感的楷體和一張張故事卡，說出生命的見證。"
+ },
+ {
+  "key": "share",
+  "id": 926,
+  "pre": "",
+  "name": "共享觀點",
+  "sub": "",
+  "chips": [
+   "對談",
+   "觀點",
+   "分享"
+  ],
+  "hosts": [
+   "gx_a",
+   "gx_b"
+  ],
+  "font": [
+   "ChironHeiHK",
+   700
+  ],
+  "bg": [
+   "F8A51C",
+   "F26B1B"
+  ],
+  "accent": "12355B",
+  "ink": "12355B",
+  "motif": "bubbles",
+  "say": "共享觀點，兩位主持人你一句我一句，用對話框把觀點交換起來。"
+ },
+ {
+  "key": "gospel400",
+  "id": 6703,
+  "pre": "恩典台灣",
+  "name": "福音400",
+  "sub": "",
+  "chips": [
+   "恩典",
+   "台灣",
+   "四百年"
+  ],
+  "hosts": [],
+  "font": [
+   "ChironSungHK",
+   700
+  ],
+  "bg": [
+   "0E4A6B",
+   "2A8CAA"
+  ],
+  "accent": "F2B134",
+  "ink": "FFFFFF",
+  "motif": "count400",
+  "say": "福音四百，恩典台灣。數字從零跳到四百，像一段歷史慢慢展開。"
+ },
+ {
+  "key": "kouzhu",
+  "id": 6866,
+  "pre": "",
+  "name": "寇住幸福",
+  "sub": "",
+  "chips": [
+   "戲劇",
+   "福音短講",
+   "詩歌"
+  ],
+  "hosts": [
+   "kou"
+  ],
+  "font": [
+   "FancyFreeFont1",
+   400
+  ],
+  "bg": [
+   "0A4F7A",
+   "17A3A5"
+  ],
+  "accent": "FFD34D",
+  "ink": "FFFFFF",
+  "motif": "curtain",
+  "say": "寇住幸福，戲劇、福音短講、詩歌，三種內容，用舞台布幕一層層拉開。"
+ },
+ {
+  "key": "renewal",
+  "id": 8038,
+  "pre": "",
+  "name": "生命更新",
+  "sub": "精選系列專題",
+  "chips": [],
+  "hosts": [],
+  "font": [
+   "GenRyuMinTW",
+   700
+  ],
+  "bg": [
+   "F4ECDF",
+   "D8C8AC"
+  ],
+  "accent": "5E7F3A",
+  "ink": "4A3B2A",
+  "motif": "plant",
+  "say": "生命更新，精選系列專題。一株新芽從書頁長出來，代表生命的更新。"
+ },
+ {
+  "key": "bible365",
+  "id": 8021,
+  "pre": "有聲聖經365",
+  "name": "一年讀完一遍聖經",
+  "sub": "",
+  "chips": [],
+  "hosts": [],
+  "font": [
+   "Iansui",
+   400
+  ],
+  "bg": [
+   "2B8A3E",
+   "A5DA72"
+  ],
+  "accent": "FFF3B0",
+  "ink": "FFFFFF",
+  "motif": "calendar",
+  "say": "一年讀完一遍聖經，有聲聖經三百六十五。日曆一天一天翻過，書頁也跟著翻開。"
+ },
+ {
+  "key": "shorts",
+  "id": 8104,
+  "pre": "Short Videos",
+  "name": "短片專區",
+  "sub": "",
+  "chips": [],
+  "hosts": [],
+  "font": [
+   "GlowSansTC",
+   700
+  ],
+  "bg": [
+   "C0182C",
+   "1C2A7A"
+  ],
+  "accent": "FFE9A8",
+  "ink": "FFFFFF",
+  "motif": "clap",
+  "say": "短片專區，Short Videos。場記板一拍，短片馬上開始。"
+ },
+ {
+  "key": "ai",
+  "id": 8111,
+  "pre": "",
+  "name": "AI輕鬆學",
+  "sub": "",
+  "chips": [
+   "AI",
+   "輕鬆",
+   "學"
+  ],
+  "hosts": [
+   "tony"
+  ],
+  "font": [
+   "LINESeedTW",
+   800
+  ],
+  "bg": [
+   "16245F",
+   "6A3FD0"
+  ],
+  "accent": "4FD8FF",
+  "ink": "FFFFFF",
+  "motif": "tech",
+  "say": "AI輕鬆學，用科技感的藍紫色和聊天框，把 AI 變得輕鬆好懂。"
+ },
+ {
+  "key": "hymn",
+  "id": 6909,
+  "pre": "",
+  "name": "你喜歡過的詩歌",
+  "sub": "",
+  "chips": [],
+  "hosts": [],
+  "font": [
+   "GenWanMinTW",
+   500
+  ],
+  "bg": [
+   "D8452F",
+   "F28B30"
+  ],
+  "accent": "F7D774",
+  "ink": "FFFFFF",
+  "motif": "music",
+  "say": "你喜歡過的詩歌，耳機、音符和跳動的聲波，陪你再聽一次。"
+ }
+]

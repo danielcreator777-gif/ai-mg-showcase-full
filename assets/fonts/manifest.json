@@ -1,0 +1,106 @@
+{
+ "kingdom": {
+  "family": "EM_kingdom",
+  "font": "TaipeiSansTC",
+  "weight": 700,
+  "files": [
+   "fonts_em/kingdom_0.woff2"
+  ]
+ },
+ "abundant": {
+  "family": "EM_abundant",
+  "font": "GenYoMinTW",
+  "weight": 700,
+  "files": [
+   "fonts_em/abundant_0.woff2"
+  ]
+ },
+ "goal": {
+  "family": "EM_goal",
+  "font": "MaokenAssortedSansTC",
+  "weight": 400,
+  "files": [
+   "fonts_em/goal_0.woff2"
+  ]
+ },
+ "winner": {
+  "family": "EM_winner",
+  "font": "GenSekiGothicTW",
+  "weight": 700,
+  "files": [
+   "fonts_em/winner_0.woff2"
+  ]
+ },
+ "blog": {
+  "family": "EM_blog",
+  "font": "LXGWWenKaiTC",
+  "weight": 500,
+  "files": [
+   "fonts_em/blog_0.woff2"
+  ]
+ },
+ "share": {
+  "family": "EM_share",
+  "font": "ChironHeiHK",
+  "weight": 700,
+  "files": [
+   "fonts_em/share_0.woff2"
+  ]
+ },
+ "gospel400": {
+  "family": "EM_gospel400",
+  "font": "ChironSungHK",
+  "weight": 700,
+  "files": [
+   "fonts_em/gospel400_0.woff2"
+  ]
+ },
+ "kouzhu": {
+  "family": "EM_kouzhu",
+  "font": "FancyFreeFont1",
+  "weight": 400,
+  "files": [
+   "fonts_em/kouzhu_0.woff2"
+  ]
+ },
+ "renewal": {
+  "family": "EM_renewal",
+  "font": "GenRyuMinTW",
+  "weight": 700,
+  "files": [
+   "fonts_em/renewal_0.woff2"
+  ]
+ },
+ "bible365": {
+  "family": "EM_bible365",
+  "font": "Iansui",
+  "weight": 400,
+  "files": [
+   "fonts_em/bible365_0.woff2"
+  ]
+ },
+ "shorts": {
+  "family": "EM_shorts",
+  "font": "GlowSansTC",
+  "weight": 700,
+  "files": [
+   "fonts_em/shorts_0.woff2"
+  ]
+ },
+ "ai": {
+  "family": "EM_ai",
+  "font": "LINESeedTW",
+  "weight": 800,
+  "files": [
+   "fonts_em/ai_0.woff2"
+  ]
+ },
+ "hymn": {
+  "family": "EM_hymn",
+  "font": "GenWanMinTW",
+  "weight": 500,
+  "files": [
+   "fonts_em/hymn_0.woff2"
+  ]
+ }
+}
