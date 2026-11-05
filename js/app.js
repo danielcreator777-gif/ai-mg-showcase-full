@@ -69,6 +69,37 @@
   const thumbUrls = {};
   function putThumb(el, d, url) { const th = el.querySelector('.thumb'); th.querySelector('.ph')?.remove(); th.querySelector('img')?.remove(); const im = new Image(); im.src = url; im.alt = d.title; th.prepend(im); }
   const gal = $('#gallery');
+  /* 第一個項目：完整作品範例（獨立網頁，放在 assets/featured/，在播放視窗裡開啟） */
+  const FEATURED = [{
+    id: 'childhood-onion', title: '童年經驗 MG動畫範例', sub: '洋蔥圈彈珠：可以拖曳、有物理與音效的互動 MG（39 秒）',
+    tags: ['長大就好', '物理彈珠', '互動', '含配音與音效'], thumb: 'assets/featured/childhood-onion-thumb.png', url: 'assets/featured/childhood-onion/index.html'
+  }];
+  {
+    const sec = document.createElement('section'); sec.className = 'cat-sec'; sec.id = 'cat-featured';
+    sec.innerHTML = `<h2>🌟 完整作品 <small>用同一套技術做出來的整支互動作品，點開直接玩</small></h2><div class="grid"></div>`;
+    FEATURED.forEach(f => {
+      const b = document.createElement('button'); b.className = 'card feat'; b.dataset.id = f.id; b.dataset.search = (f.title + f.sub + f.tags.join() + ' 完整作品 互動 童年經驗 彈珠 洋蔥圈').toLowerCase();
+      b.innerHTML = `<div class="thumb"><img src="${f.thumb}" alt="${f.title}"><span class="badge">互動網頁</span><span class="playico">▶</span></div>
+        <div class="meta"><b>${f.title}</b><span>${f.sub}</span><div class="tags">${f.tags.map(x => `<em class="tag">${x}</em>`).join('')}</div></div>`;
+      b.onclick = () => openFeatured(f);
+      SiteFX.cardHover(b);
+      sec.querySelector('.grid').appendChild(b);
+    });
+    gal.appendChild(sec);
+  }
+  function openFeatured(f) {
+    let m = document.getElementById('featModal');
+    if (!m) {
+      m = document.createElement('div'); m.id = 'featModal'; m.hidden = true;
+      m.innerHTML = `<div class="fm-top"><b id="fmTitle"></b><a id="fmOpen" target="_blank" rel="noopener">在新分頁開啟 ↗</a><button id="fmClose" type="button" aria-label="關閉">✕</button></div><iframe id="fmFrame" title="完整作品範例" allow="autoplay; fullscreen"></iframe>`;
+      document.body.appendChild(m);
+      const close = () => { m.hidden = true; $('#fmFrame').src = 'about:blank'; document.body.style.overflow = ''; };
+      $('#fmClose', m).onclick = close;
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
+    }
+    $('#fmTitle', m).textContent = f.title; $('#fmOpen', m).href = f.url; $('#fmFrame', m).src = f.url;
+    m.hidden = false; document.body.style.overflow = 'hidden';
+  }
   for (const c of MG.cats) {
     const list = demos.filter(d => d.cat === c.id); if (!list.length) continue;
     const sec = document.createElement('section'); sec.className = 'cat-sec'; sec.id = 'cat-' + c.id;
@@ -85,6 +116,7 @@
   const chips = $('#chips');
   const mk = (id, label, n) => { const b = document.createElement('button'); b.className = 'chip' + (id === 'all' ? ' on' : ''); b.dataset.cat = id; b.innerHTML = `${label}<small>${n}</small>`; chips.appendChild(b); };
   mk('all', '全部', demos.length);
+  mk('featured', '🌟 完整作品', FEATURED.length);
   MG.cats.forEach(c => { const n = demos.filter(d => d.cat === c.id).length; if (n) mk(c.id, c.icon + ' ' + c.name, n); });
   mk('fav', '★ 我的精選', 0); chips.lastChild.classList.add('fav');
   let curCat = 'all';
@@ -120,7 +152,7 @@
       const okCat = curCat === 'all' || sec.id === 'cat-' + curCat; let any = false;
       sec.querySelectorAll('.card').forEach(el => {
         const d = demos.find(x => x.id === el.dataset.id);
-        const hit = !q || (d.title + d.sub + d.tags.join() + (d.use || '') + d.prompt).toLowerCase().includes(q);
+        const hit = !q || (d ? (d.title + d.sub + d.tags.join() + (d.use || '') + d.prompt) : (el.dataset.search || '')).toLowerCase().includes(q);
         el.hidden = !(okCat && hit); any ||= !el.hidden;
       });
       sec.hidden = !any;

@@ -28,33 +28,43 @@
 <header class="hero faqhero">
   <canvas id="faqFx" aria-hidden="true"></canvas>
   <div class="hero-in">
-    <div class="eyebrow">成本・時間・品質・版權・人力</div>
+    <div class="eyebrow">新手上路・AI Agent・模型與 Token・資安・MG 動畫</div>
     <h1>常見問題</h1>
-    <p class="lead">整理與會者最可能問到的問題。可以用上方分類或搜尋找答案，<b>點題目展開</b>；網址會記住題號，方便直接分享某一題。</p>
+    <p class="lead">整理新手最常問的問題，每個答案都用白話說明。可以用上方分類或搜尋找答案，<b>點題目展開</b>；網址會記住題號，方便直接分享某一題。</p>
     <div class="stats" id="faqStats"></div>
   </div>
 </header>
 
 <div class="faqbar">
   <div class="faqbar-in">
-    <div class="chips" id="fchips"></div>
-    <input id="fsearch" type="search" placeholder="搜尋問題，例如：多少錢、版權、Premiere">
-    <div class="ftools"><button id="fOpen">全部展開</button><button id="fClose">全部收合</button></div>
+    <div class="fsearch">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <input id="fsearch" type="search" placeholder="搜尋問題，例如：Token、API 金鑰、Agent、沙盒" autocomplete="off" aria-label="搜尋問題">
+      <button id="fclear" type="button" aria-label="清除搜尋" hidden>✕</button>
+      <kbd title="按 / 快速搜尋">/</kbd>
+    </div>
+    <div class="ftools"><button id="fOpen" type="button">全部展開</button><button id="fClose" type="button">全部收合</button></div>
   </div>
+  <div class="fhot" id="fhot"></div>
 </div>
 
-<main class="faqwrap">
-  <section class="top5" id="top5">
-    <h2>★ 最常問的問題</h2>
-    <ol id="top5List"></ol>
-  </section>
-  <div id="faqList"></div>
-  <p class="fnone" id="fNone">找不到符合的問題，換個關鍵字試試看。</p>
-  <div class="fmore">
-    <b>沒看到你的問題？</b>先到 <a href="intro.html#scenarios">MG動態介紹．不同情境的做法</a> 看看你手上的素材適合哪種流程，
-    或到 <a href="index.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>效果範例</a> 直接播放、改字。現場有疑問歡迎直接提出，會後補充到這一頁。
-  </div>
-</main>
+<div class="faqlayout">
+  <aside class="fside" id="fside" aria-label="問題分類"></aside>
+  <main class="faqwrap">
+    <section class="top5" id="top5">
+      <h2>★ 最常問的問題</h2>
+      <ol id="top5List"></ol>
+    </section>
+    <div class="fstatus" id="fstatus" hidden></div>
+    <div id="faqList"></div>
+    <div id="faqResults" hidden></div>
+    <div class="fnone" id="fNone"></div>
+    <div class="fmore">
+      <b>沒看到你的問題？</b>先到 <a href="intro.html#scenarios">MG動態介紹．不同情境的做法</a> 看看你手上的素材適合哪種流程，
+      或到 <a href="index.html">效果範例</a> 直接播放、改字。有疑問歡迎直接提出，之後會補充到這一頁。
+    </div>
+  </main>
+</div>
 
 <footer class="foot"><div class="wrap">AI 動態設計分享 · 常見問題 · 頁首動畫以 PixiJS 即時繪製、展開動畫以 GSAP 製作</div></footer>
 <div id="toast" class="toast" hidden></div>
@@ -64,5 +74,6 @@
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/site-fx.js"></script>
 <script src="js/faq.js"></script>
+<script src="js/site-close.js"></script>
 </body>
 </html>

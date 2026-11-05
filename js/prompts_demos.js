@@ -319,7 +319,7 @@
     const app = new PIXI.Application();
     app.init({ width: W, height: H, backgroundAlpha: 0, antialias: true, resolution: 1, autoStart: false }).then(() => {
       if (!st.alive) { try { app.destroy(true, { children: true }); } catch (e) { } return; }
-      root.appendChild(app.canvas); app.canvas.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px`;
+      root.insertBefore(app.canvas, root.firstChild); app.canvas.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px`;
       st.upd = setup(app);
       app.ticker.add(() => { if (st.want) st.upd((performance.now() - st.t0) / 1000); });
       st.ready = true; api.poster();
@@ -669,7 +669,7 @@
     });
     return cues;
   }
-  window.__PD = { D, h, s, lines, rgba, FONT, mkTl, SFX, finish, PAL, colorOf, heartSvg };
+  window.__PD = { D, h, s, lines, rgba, FONT, mkTl, SFX, finish, PAL, colorOf, heartSvg, pixiDemo, rng };
 
   /* 統一介面：{play, poster, pause, destroy}。opts.sound = true 時，預覽播放才會發出音效 */
   window.PDEMO = function (id, root, v, W, H, opts) {
@@ -679,12 +679,13 @@
     let playing = false;
     const cues = r.cues || autoCues(tl);
     cues.forEach(([t, type]) => tl.call(() => { if (snd && playing) SFX.play(type); }, null, t));
+    const bg = r.bg;
     return {
       cues,
-      play() { playing = true; tl.repeat(-1).repeatDelay(0.8).restart(); },
-      poster() { playing = false; tl.repeat(0).pause(); tl.seek(poster, false); },
-      pause() { playing = false; tl.pause(); },
-      destroy() { playing = false; tl.kill(); }
+      play() { playing = true; if (bg) bg.play(); tl.repeat(-1).repeatDelay(0.8).restart(); },
+      poster() { playing = false; if (bg) bg.poster(); tl.repeat(0).pause(); tl.seek(poster, false); },
+      pause() { playing = false; if (bg) bg.pause(); tl.pause(); },
+      destroy() { playing = false; tl.kill(); if (bg) bg.destroy(); }
     };
   };
 })();

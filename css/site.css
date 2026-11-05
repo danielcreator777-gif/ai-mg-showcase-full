@@ -268,3 +268,17 @@ html{scroll-padding-top:150px}
 .rbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1450B8,#FF8A2B);border-radius:5px;transition:width .3s}
 .rprog span{font-size:12.5px;color:#B9C7E3}
 .v-side code{background:#1E2A44;padding:1px 5px;border-radius:4px;font-size:12px}
+
+/* 完整作品卡與播放視窗 */
+.card.feat .thumb{background:#FFF5E0}
+.card.feat .thumb img{width:100%;height:100%;object-fit:cover;object-position:right center}
+.card.feat .playico{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#FF8A2B;color:#fff;display:grid;place-items:center;font-size:18px;padding-left:3px;box-shadow:0 6px 18px rgba(255,138,43,.5)}
+#featModal{position:fixed;inset:0;z-index:200;background:#0B1226;display:flex;flex-direction:column}
+#featModal[hidden]{display:none}
+#featModal .fm-top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#0B1E4A;color:#fff}
+#featModal .fm-top b{font-size:17px;flex:1}
+#featModal .fm-top a{color:#CFE0FF;font-size:14px;text-decoration:none}
+#featModal .fm-top a:hover{text-decoration:underline}
+#featModal .fm-top button{border:0;background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:10px;font-size:16px;cursor:pointer}
+#featModal iframe{flex:1;width:100%;border:0;background:#FBF7F0}
+

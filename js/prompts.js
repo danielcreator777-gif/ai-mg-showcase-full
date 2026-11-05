@@ -14,6 +14,7 @@
     { id: 'verse', name: '經文' },
     { id: 'chart', name: '圖表與流程' },
     { id: 'phone', name: '手機與社群' },
+    { id: 'lyric', name: '動態歌詞' },
     { id: 'bg', name: '動態背景' }
   ];
   const BG = ['漸層', '純色', '透明'];
@@ -474,6 +475,53 @@
     }
   );
 
+
+  /* ---------- 第四批：背景特效 × 動態歌詞 ---------- */
+  const lyrHint = '歌詞請用詩篇經文、公有領域聖詩，或已取得授權的歌詞（和合本與 KJV 為公有領域）。播出前請核對。';
+  const lyrFields = (song, lyrics) => [
+    { k: 'song', label: '歌名／標題（顯示在上方）', type: 'text', def: song, max: 20 },
+    { k: 'lyrics', label: '歌詞（一行一句，最多 8 句）', type: 'area', def: lyrics, rows: 6, hint: lyrHint }
+  ];
+  const lyrContent = v => [`歌名／標題：${v.song}`, '歌詞（每一行是一句，依序出現）：', ...v.lyrics.split(/\r?\n/).filter(Boolean).slice(0, 8).map(x => '  ' + x)];
+  const lyrTime = v => { const n = Math.max(1, Math.min(8, v.lyrics.split(/\r?\n/).filter(Boolean).length)); const slot = Math.max(1.4, (v.dur - 1.6) / n); return `歌詞共 ${n} 句；第 i 句（i 從 0 開始）在 ${(0.8).toFixed(1)} + i × ${slot.toFixed(2)} 秒開始顯示，每句停留約 ${slot.toFixed(2)} 秒，結束前 0.5 秒開始淡出。`; };
+  const lyrAll = (v) => ['歌詞每一字必須與上面提供的完全相同，包含標點；不要補充、改寫或翻譯。', '歌名／標題固定顯示在畫面上方（強調色、粗體、字距加寬）。', '歌詞文字加上淡淡的陰影（text-shadow: 0 4px 24px rgba(0,0,0,.35)），確保疊在任何背景上都看得清楚。'];
+  const lyrSfx = ['每一句歌詞開始出現：「啵」（滾動歌詞與大字撞入用「咻」）', '最後整體淡出：「向下咻」（背景不加音效）'];
+  const bgRule = '背景每一格的畫面都必須只由時間 t 決定（位置與亮度都是 t 的函式，粒子亂數用固定種子），不可逐格累加，這樣逐格渲染才會正確。歌詞放在背景上層。';
+  const lyrItem = (id, name, desc, folder, dur, song, lyrics, bgSpec, lyrSpec) => ({
+    id, cat: 'lyric', pixi: true, name, desc, tech: 'PixiJS + GSAP', dur, minDur: 8, folder, orient: 'landscape', fields: lyrFields(song, lyrics),
+    content: lyrContent, spec: v => ['用 PixiJS 8 製作背景特效（canvas 透明背景，背景色或漸層由頁面底層提供），歌詞用 GSAP 時間軸控制，放在背景上層。', ...bgSpec, bgRule, ...lyrSpec, lyrTime(v), ...lyrAll(v)], sfx: lyrSfx
+  });
+  ITEMS.push(
+    lyrItem('lyr_stars', '星空閃爍 × 逐句淡入', '星點明暗閃爍的夜空，歌詞一句一句淡入淡出。', 'lyric_stars', 10, '詩篇 121 篇', '我要向山舉目\n我的幫助從何而來\n我的幫助從造天地的耶和華而來',
+      ['背景特效「星空」：150 顆圓形星點（半徑 1.2 到 4.2 像素、顏色用文字顏色），位置用固定亂數種子產生且不移動；每顆星的亮度 = 0.12 + 0.88 × |sin(t × 頻率 + 相位)|，頻率 0.6 到 3.0，相位 0 到 2π。'],
+      ['歌詞置中；每一句由下往上 0.4 倍字高並淡入（0.7 秒），結束前 0.5 秒往上 0.3 倍字高並淡出。']),
+    lyrItem('lyr_karaoke', '流動色塊 × 卡拉OK 逐字變色', '柔和色塊緩慢飄動，歌詞像卡拉OK一樣由左到右變色。', 'lyric_karaoke', 12, '詩篇 23 篇', '耶和華是我的牧者\n我必不至缺乏\n他使我躺臥在青草地上\n領我在可安歇的水邊',
+      ['背景特效「流動色塊」：5 個大圓形色塊（顏色：強調色、第二色、白色〔透明度 20%〕、背景色、強調色，其餘透明度 45%），整層套用 BlurFilter（strength 約 90）；位置用正弦與餘弦函式計算，週期為影片長度的整數分之一，可無縫循環。'],
+      ['每一句顯示兩層相同文字：底層是文字顏色（透明度 35%），上層是強調色，用 clip-path 從 inset(0 100% 0 0) 補間到 inset(0 0% 0 0)，由左往右掃過，時間約為每句停留時間的 70%，線性（ease none）。', '每一句先淡入（0.5 秒）再開始掃色，結束前 0.45 秒淡出。']),
+    lyrItem('lyr_pop', '光斑上升 × 逐字彈出', '大大小小的光斑緩緩上升，歌詞每個字像彈跳一樣跳出來。', 'lyric_bokeh', 14, '詩篇 100 篇', '普天下當向耶和華歡呼\n你們當樂意事奉耶和華\n當來向他歌唱\n當稱謝進入他的門\n當讚美進入他的院',
+      ['背景特效「光斑」：30 個圓形光斑（半徑為畫面高度的 2.5% 到 9.5%、透明度 10% 到 26%、每 3 顆有一顆用強調色，其餘用文字顏色），整層套用輕微模糊（BlurFilter strength 5）；每顆由下往上緩慢上升（速度 20 到 50 像素/秒，到頂端後從下方循環），左右用正弦輕微擺動。'],
+      ['每一句歌詞每個字都是獨立元素，依序由下方 0.8 倍字高、縮放 0.2、透明的狀態彈出（回彈 back.out(2)，0.5 秒，字與字間隔約 0.06 秒），結束前 0.45 秒整句淡出。']),
+    lyrItem('lyr_scroll', '波浪 × 滾動歌詞', '三層波浪起伏，歌詞像歌曲播放器一樣上捲，目前這句放大變色。', 'lyric_scroll', 14, '約翰福音 3:16', '神愛世人\n甚至將他的獨生子賜給他們\n叫一切信他的\n不至滅亡\n反得永生',
+      ['背景特效「波浪」：畫面下方三層波浪（高度基準為畫面高度的 68%、75%、82%，振幅 5%、4%、3%，透明度 28%、22%、16%，顏色依序為強調色、第二色、文字顏色）；每層的 y = 基準 + 振幅 × sin(x × 係數 + t × 速度 + 相位)，用多邊形填滿到畫面底部。'],
+      ['所有歌詞排成一欄置中，每句行高為字級的 1.9 倍，非目前句透明度 30%。', '每次換句：整欄往上平移一行（0.6 秒，power2.inOut）；目前這句放大到 110%、顏色變成強調色、透明度 100%（0.5 秒），上一句回復原狀。']),
+    lyrItem('lyr_rays', '光束 × 大字撞入', '舞台光束緩慢擺動，歌詞用色塊加大字一句一句撞進來。', 'lyric_rays', 14, '以賽亞書 40:31', '但那等候耶和華的\n必重新得力\n他們必如鷹展翅上騰\n奔跑卻不困倦\n行走卻不疲乏',
+      ['背景特效「光束」：從畫面上方中央往下放射 8 道三角形光束（長度為畫面高度的 1.6 倍、寬度為長度的 8%，單數用強調色、雙數用文字顏色，透明度 12%），整層套用模糊（BlurFilter strength 14）；每道光束的旋轉角度 = (i − 3.5) × 0.17 + 0.1 × sin(t × 0.45 + i) 弧度。'],
+      ['每一句歌詞放在強調色圓角色塊上（白字，字級為一般的 1.1 倍）：色塊由左往右展開（scaleX 0 到 1，0.35 秒，power4.out），文字由放大 1.5 倍、透明縮到正常（0.4 秒）。', '結束前 0.45 秒整塊往左移出畫面並淡出。']),
+    lyrItem('lyr_ripple', '水波 × 模糊淡入', '同心圓水波一圈圈擴散，歌詞每個字從模糊變清晰。', 'lyric_ripple', 12, '詩篇 46:10', '你們要休息\n要知道我是神\n我必在列邦中被尊崇\n在遍地上也被尊崇',
+      ['背景特效「水波」：5 個同心圓環從畫面中心往外擴散，每圈相位 = ((t ÷ 5 + i ÷ 5) 取小數部分)，半徑 = 相位 × 畫面對角線的一半，描邊寬 5、透明度 = (1 − 相位) × 0.5，單數圈用文字顏色、雙數圈用強調色。'],
+      ['每一句歌詞每個字從「透明、模糊 18px、下移 12px」補間到「清楚、不模糊、原位」（0.8 秒，power2.out，字與字間隔約 0.07 秒）。', '結束前 0.6 秒每個字依序變透明並模糊 14px。']),
+    {
+      id: 'lyr_dual', cat: 'lyric', pixi: true, name: '螢火蟲 × 雙語歌詞', desc: '光點像螢火蟲飄動，中文大字下面帶一行英文，成對出現。', tech: 'PixiJS + GSAP', dur: 10, minDur: 8, folder: 'lyric_firefly', orient: 'landscape',
+      fields: [
+        { k: 'song', label: '歌名／標題（顯示在上方）', type: 'text', def: '詩篇 23:1-2', max: 20 },
+        { k: 'zh', label: '中文歌詞（一行一句）', type: 'area', def: '耶和華是我的牧者，我必不至缺乏\n他使我躺臥在青草地上，領我在可安歇的水邊', rows: 4, hint: lyrHint },
+        { k: 'en', label: '英文歌詞（行數跟中文對應）', type: 'area', def: 'The LORD is my shepherd; I shall not want.\nHe maketh me to lie down in green pastures: he leadeth me beside the still waters.', rows: 4 }
+      ],
+      content: v => [`歌名／標題：${v.song}`, '中文歌詞：', ...v.zh.split(/\r?\n/).filter(Boolean).slice(0, 8).map(x => '  ' + x), '英文歌詞（與中文逐句對應）：', ...v.en.split(/\r?\n/).filter(Boolean).slice(0, 8).map(x => '  ' + x)],
+      spec: v => { const n = Math.max(1, Math.min(8, v.zh.split(/\r?\n/).filter(Boolean).length)); const slot = Math.max(1.4, (v.dur - 1.6) / n); return ['用 PixiJS 8 製作背景特效（canvas 透明背景，背景色或漸層由頁面底層提供），歌詞用 GSAP 時間軸控制，放在背景上層。', '背景特效「螢火蟲」：42 顆光點，每顆由「白色小圓核心（半徑 3.2）」加「強調色光暈（半徑 16、透明度 30%，整層模糊 BlurFilter strength 8）」組成；位置 = 基準位置 + (sin(t × 頻率X + 相位) × 振幅X, cos(t × 頻率Y + 相位 × 1.3) × 振幅Y)，亮度 = 0.15 + 0.85 × sin(t × 閃爍頻率 + 相位) 的平方；所有參數用固定亂數種子產生。', bgRule, '每一句包含：中文（大字、粗體）、中文下方一條強調色短線（由中間往兩邊展開 0.4 秒）、短線下方的英文（約為中文字級的一半、斜體、透明度 92%）。', '中文先淡入並上移（0.6 秒），0.2 秒後短線展開，0.4 秒後英文淡入；結束前 0.45 秒整組淡出。', `歌詞共 ${n} 句；第 i 句（i 從 0 開始）在 0.8 + i × ${slot.toFixed(2)} 秒開始顯示，每句停留約 ${slot.toFixed(2)} 秒。`, ...lyrAll(v)]; },
+      sfx: lyrSfx
+    }
+  );
   ITEMS.forEach(it => { it.all = [...common(it), ...it.fields, ...(it.adv || []), ...advCommon(it)]; });
 
   /* ---------- 提示詞組合 ---------- */
@@ -600,12 +648,12 @@
       const pv = el('div', 'card-pv');
       const info = el('div', 'card-info', `<b>${esc(it.name)}</b><span>${esc(it.desc)}</span><i>${esc(it.tech)}</i>`);
       card.append(pv, info);
-      const isPixi = it.cat === 'bg';
+      const isPixi = it.cat === 'bg' || !!it.pixi;
       let p = null;
       const build = () => { if (p) return; p = mountPreview(pv, it, valsOf(it)); cardPv.set(it.id, p); if (p.api) p.api.poster(); };
       const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!isPixi) build(); io.disconnect(); } }, { rootMargin: '120px' }); io.observe(card);
       const enter = () => { build(); p && p.api && p.api.play(); card.classList.add('hot'); };
-      const leave = () => { p && p.api && p.api.poster(); card.classList.remove('hot'); };
+      const leave = () => { if (isPixi) { if (p) { p.destroy(); cardPv.delete(it.id); p = null; } } else { p && p.api && p.api.poster(); } card.classList.remove('hot'); };
       card.addEventListener('mouseenter', enter); card.addEventListener('mouseleave', leave);
       card.addEventListener('focus', enter); card.addEventListener('blur', leave);
       card.addEventListener('touchstart', enter, { passive: true });

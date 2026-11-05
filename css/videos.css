@@ -174,3 +174,21 @@ html{scroll-padding-top:170px}
 .vpage .sitenav{background:linear-gradient(180deg,rgba(34,82,184,.84) 0%,rgba(14,40,108,.8) 48%,rgba(8,26,72,.86) 100%)}
 
 .sitenav a .ni{width:17px;height:17px;margin-right:6px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 導覽列右側：網站限時關閉倒數 */
+.sitenav .nav-count{position:sticky;right:0;z-index:2;margin-left:10px;backdrop-filter:blur(6px);display:flex;align-items:center;gap:6px;flex:none;white-space:nowrap;background:rgba(255,138,43,.18);border:1px solid rgba(255,138,43,.55);color:#FFD7B3;border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700}
+.sitenav .nav-count .ni{width:17px;height:17px;margin:0;vertical-align:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sitenav .nav-count .nc-label,.sitenav .nav-count .nc-time{flex:none}
+.sitenav .nav-count .nc-time{color:#fff;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em;min-width:5.4em;text-align:center;padding-right:2px}
+.sitenav .nav-count.urgent{background:rgba(229,72,77,.25);border-color:#E5484D;color:#FFD0D2;animation:ncPulse 1s ease-in-out infinite}
+.sitenav .nav-count.end{background:#E5484D;border-color:#E5484D;color:#fff;animation:none}
+@keyframes ncPulse{50%{box-shadow:0 0 0 5px rgba(229,72,77,.25)}}
+@media (max-width:1100px){.sitenav .nav-count .nc-label{display:none}}
+
+@media (max-width:1320px){
+  .sitenav-in{gap:2px;padding:0 12px}
+  .sitenav a{padding:8px 9px;font-size:14px}
+  .sitenav a .ni{margin-right:4px}
+  .sitenav .brand{margin-right:4px;font-size:15px}
+  .sitenav .nav-count{margin-left:6px;padding:5px 10px}
+}
