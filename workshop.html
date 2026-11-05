@@ -4,61 +4,92 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>實操教學</title>
+<title>應用小練習</title>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/videos.css">
-<link rel="stylesheet" href="css/workshop.css">
+<link rel="stylesheet" href="css/prompts.css">
 </head>
-<body class="wpage">
+<body class="ppage">
 
 <nav class="sitenav">
   <div class="sitenav-in">
     <a class="brand" href="intro.html">Daniel_7390 AI 動態設計<b>分享</b></a>
-    <a href="intro.html">MG動態介紹</a>
-    <a href="agent.html">AI Agent</a>
-    <a href="index.html">效果範例</a>
-    <a href="cards.html">圖解模板</a>
-    <a href="workshop.html" class="on">實操教學</a>
-    <a href="videos.html">範例影片</a>
-    <a href="faq.html">常見問題</a>
+    <a href="agent.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16.5h6"/></svg>AI Agent</a>
+    <a href="intro.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5L15 12L10 14.5Z"/></svg>MG動態介紹</a>
+    <a href="index.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>效果範例</a>
+    <!-- 暫時隱藏：<a href="cards.html">圖解模板</a> -->
+    <a href="videos.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5L15.5 12L10 15.5Z"/></svg>MG影片範例</a>
+    <a href="workshop.html" class="on"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>應用小練習</a>
+    <a href="faq.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/></svg>常見問題</a>
     <span class="grow"></span>
   </div>
 </nav>
 
-<header class="whero">
+<header class="phero">
   <div class="wrap">
-    <div class="eyebrow">跟著做・素材下載・步驟打勾</div>
-    <h1>實操教學</h1>
-    <p>每個配方都是「<b>要什麼素材 → 照著做幾步 → 常見錯誤</b>」。素材可以單檔下載或整包下載，做完一步就打勾；工具都在這個網站裡，點「開啟工具」就能動手。</p>
+    <h1>應用小練習</h1>
+    <ol class="steps3">
+      <li><b>1</b>挑一個練習</li>
+      <li><b>2</b>改成你要的文字</li>
+      <li><b>3</b>複製，貼到 Claude Code 或 Codex</li>
+    </ol>
   </div>
 </header>
 
-<section class="kitbar">
-  <div class="wrap kitbar-in">
-    <div>
-      <h2>素材包</h2>
-      <p>批次名單範例、節目配色表、範例字幕、提示詞範本、14 張節目背景與原提示詞。<span id="kitInfo"></span></p>
-    </div>
-    <a class="btn primary" id="kitZip" href="assets/kit/GOODTV_MG%E7%B4%A0%E6%9D%90%E5%8C%85.zip" download>⬇ 下載整包素材（zip）</a>
+<div class="wrap tipwrap">
+  <div class="tip" id="tip">
+    <div><b>第一次使用：</b>先在桌面建立「沙盒」資料夾，並在那裡開啟 Claude Code 或 Codex。每個練習 AI 都會在沙盒裡開新的子資料夾，不會動到別人的作品。</div>
+    <button id="tipClose" type="button" aria-label="關閉提示">知道了</button>
   </div>
-</section>
-
-<div class="wrap pick">
-  <b>你想做什麼？</b>
-  <a href="#nameplate">我只要一張名牌／金句／經文圖</a>
-  <a href="#diagram">我要流程圖、對照圖、時間軸</a>
-  <a href="#effects">我要動態效果</a>
-  <a href="#ai">我想請 AI 做新的</a>
 </div>
 
-<main class="wrap wlayout">
-  <aside class="wside"><nav id="wnav"></nav><div class="wprog" id="wprog"></div></aside>
-  <div id="recipes"></div>
+<main class="wrap app">
+  <section class="col colL">
+    <h2><span>1</span>挑練習 <small style="font-weight:400;color:var(--ink2);font-size:12.5px">滑過會播放</small></h2>
+    <div id="cats" class="cats"></div>
+    <div id="cardgrid" class="cardgrid"></div>
+  </section>
+
+  <section class="col colM" id="editor" hidden>
+    <h2><span>2</span>改內容：<em id="edTitle"></em></h2>
+    <div class="edscroll">
+      <div id="fields"></div>
+      <details class="more" id="advWrap">
+        <summary>更多設定（顏色、長度、尺寸…）</summary>
+        <div id="advfields"></div>
+      </details>
+    </div>
+    <button class="linkbtn" id="resetAll" type="button">全部還原成預設</button>
+  </section>
+
+  <section class="col colR">
+    <h2><span>3</span>預覽與複製</h2>
+    <div id="pvbox" class="pvbox"></div>
+    <div class="pvbar">
+      <button id="replay" type="button" class="mini">▶ 重播</button>
+      <button id="sfxBtn" type="button" class="mini">🔇 試聽音效</button>
+      <span id="outInfo"></span>
+      <span class="pvnote">示意動畫，實際成品依 AI 產出為準</span>
+    </div>
+    <div class="copybar">
+      <div class="tool" role="group" aria-label="選擇你用的 AI 工具">
+        <button type="button" data-t="claude" class="on">Claude Code</button>
+        <button type="button" data-t="codex">Codex</button>
+      </div>
+      <button id="copyBtn" type="button" class="copybig">複製提示詞</button>
+    </div>
+    <div class="copywarn" id="copyWarn"></div>
+    <div class="copynote" id="copyNote" hidden>已複製，回到沙盒資料夾裡的 Claude Code 或 Codex 貼上送出。</div>
+    <textarea id="promptText" class="prompt" readonly spellcheck="false" aria-label="提示詞全文"></textarea>
+  </section>
 </main>
 
-<footer class="foot"><div class="wrap">AI 動態設計分享 · 實操教學 · 經文、人名、讀音與數據播出前請編審確認</div></footer>
-<div id="toast" class="toast" hidden></div>
+<footer class="foot"><div class="wrap">AI 動態設計分享 · 應用小練習 · 經文、人名、讀音與數據播出前請編審確認</div></footer>
 
-<script src="js/workshop.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/pixi.min.js"></script>
+<script src="js/prompts_demos.js"></script>
+<script src="js/prompts_scenes.js"></script>
+<script src="js/prompts.js"></script>
 </body>
 </html>

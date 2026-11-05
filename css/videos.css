@@ -172,3 +172,5 @@ html{scroll-padding-top:170px}
 .sitenav.scrolled{background:linear-gradient(180deg,rgba(34,82,184,.84) 0%,rgba(14,40,108,.8) 48%,rgba(8,26,72,.86) 100%)}
 .vpage .sitenav,.ppage .sitenav{transition:background .35s}
 .vpage .sitenav{background:linear-gradient(180deg,rgba(34,82,184,.84) 0%,rgba(14,40,108,.8) 48%,rgba(8,26,72,.86) 100%)}
+
+.sitenav a .ni{width:17px;height:17px;margin-right:6px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
