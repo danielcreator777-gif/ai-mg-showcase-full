@@ -38,28 +38,66 @@
     tl.to(c, { x: 236, y: 140, duration: 0.6 }, 2.2).to({}, { duration: 1.2 });
     return tl;
   }
-  /* 2 打開 Codex 或 Claude Code */
+  /* 2 切換到 Codex（紫）或 Claude Code（橘）：左右兩欄同時示範 */
   function s2(svg) {
-    bg(svg, 'g2', '#E9F1FF', '#D3E1FB');
-    const mkApp = (x, col, glyph, name) => { const g = G(svg, x, 62); S('rect', { x: -27, y: -27, width: 54, height: 54, rx: 14, fill: col }, g); T(g, 0, 7, glyph, 20, '#fff', 800, 'middle'); T(g, 0, 46, name, 11, INK, 800, 'middle'); return g; };
-    const a1 = mkApp(80, '#0F4C5C', '</>', 'Codex'), a2 = mkApp(180, '#D9743A', '>_', 'Claude Code');
-    const win = G(svg, 130, 90); S('rect', { x: -104, y: -58, width: 208, height: 116, rx: 12, fill: '#fff', stroke: '#c9d3ea', 'stroke-width': 2 }, win); S('rect', { x: -104, y: -58, width: 208, height: 24, rx: 12, fill: '#EEF1F7' }, win);
-    ['#FF5F57', '#FEBC2E', '#28C840'].forEach((cc, i) => S('circle', { cx: -90 + i * 12, cy: -46, r: 3.5, fill: cc }, win));
-    const t1 = T(win, 0, -42, 'Codex', 11, '#55607a', 800, 'middle'), t2 = T(win, 0, -42, 'Claude Code', 11, '#55607a', 800, 'middle');
-    S('rect', { x: -90, y: 22, width: 180, height: 22, rx: 11, fill: '#fff', stroke: '#c9d3ea', 'stroke-width': 1.5 }, win); T(win, -80, 37, '你想做什麼？', 11, '#a6aec0', 700);
-    T(win, -90, -12, '準備好了，請貼上提示詞', 11, INK, 800); S('rect', { x: -90, y: -2, width: 120, height: 5, rx: 2.5, fill: '#e3e8f3' }, win);
-    const c = cursor(svg), r = rip(svg);
-    const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.6 });
-    tl.set(c, { x: 230, y: 140, opacity: 1 }).set(win, { opacity: 0, scale: 0.2 });
-    [[a2, 180, t1, t2, 'claude'], [a1, 80, t2, t1, 'codex']].forEach(([ap, x, hide, show], i) => {
-      const t0 = i * 3.2;
-      tl.set(hide, { opacity: 0 }, t0).set(show, { opacity: 1 }, t0);
-      tl.to(c, { x: x - 6, y: 58, duration: 0.7, ease: 'power2.inOut' }, t0 + 0.2);
-      click(tl, c, r, x - 6, 58, t0 + 0.95);
-      tl.to(ap, { scale: 0.88, duration: 0.1, yoyo: true, repeat: 1 }, t0 + 0.95);
-      tl.fromTo(win, { opacity: 0, scale: 0.2, x, y: 62 }, { opacity: 1, scale: 1, x: 130, y: 90, duration: 0.5, ease: 'back.out(1.4)' }, t0 + 1.1);
-      tl.to(win, { opacity: 0, scale: 0.9, duration: 0.3 }, t0 + 2.9);
-    });
+    const PU = '#7C3AED';
+    bg(svg, 'g2', '#EFE9FF', '#FFEBD6');
+    const stroke = { fill: 'none', stroke: '#7b8499', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+    const ln = (p, x, y, w) => S('rect', { x, y, width: w, height: 6, rx: 3, fill: '#eef1f7' }, p);
+    const ripc = (p, col) => S('circle', { r: 3, fill: 'none', stroke: col, 'stroke-width': 2, opacity: 0, cx: 0, cy: 0 }, p);
+    const panel = (x, col) => { const g = G(svg, x, 16); gsap.set(g, { scale: 0.9167 }); S('rect', { x: 0, y: 0, width: 120, height: 140, rx: 11, fill: '#fff', stroke: col, 'stroke-width': 2.5 }, g); return g; };
+
+    /* ── 左：Codex（ChatGPT 左上角的模式選單，紫色） ── */
+    const L = panel(8, PU), LC = S('g', {}, L);
+    S('rect', { x: 10, y: 10, width: 66, height: 20, rx: 8, fill: '#EEF1F4' }, LC);
+    const n1 = T(LC, 18, 24, 'ChatGPT', 9.5, INK, 800), n2 = T(LC, 18, 24, 'Codex', 9.5, PU, 800);
+    S('path', { d: 'M63 18 l3 3 l3 -3', ...stroke }, LC);
+    S('path', { d: 'M88 25 h8 l-1.5 -2 v-3 a2.5 2.5 0 0 0 -5 0 v3 z', ...stroke }, LC); S('circle', { cx: 106, cy: 19.5, r: 3, ...stroke }, LC); S('line', { x1: 108.2, y1: 21.7, x2: 110.5, y2: 24, ...stroke }, LC);
+    ln(LC, 12, 50, 84); ln(LC, 12, 62, 60); ln(LC, 12, 74, 72);
+    const LD = S('g', {}, LC);
+    S('rect', { x: 8, y: 36, width: 104, height: 72, rx: 9, fill: '#fff', stroke: '#dfe5f2', 'stroke-width': 1.4 }, LD);
+    const lh = S('rect', { x: 12, y: 71, width: 96, height: 31, rx: 7, fill: '#F1EAFE', opacity: 0 }, LD);
+    T(LD, 20, 52, 'ChatGPT', 9.5, INK, 800); T(LD, 20, 63, '建立、了解與探索', 7, '#8791a8', 700);
+    T(LD, 20, 86, 'Codex', 9.5, INK, 800); T(LD, 20, 97, '建置、偵錯與發布', 7, '#8791a8', 700);
+    const lchk = S('path', { d: 'M92 84 l3 3 l6 -7', fill: 'none', stroke: PU, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, LD);
+    const LM = S('g', {}, LC);
+    S('rect', { x: 4, y: 36, width: 112, height: 98, rx: 8, fill: '#fff' }, LM);
+    T(LM, 60, 72, 'Codex', 14, PU, 800, 'middle'); S('rect', { x: 12, y: 100, width: 96, height: 22, rx: 11, fill: '#fff', stroke: PU, 'stroke-width': 1.6 }, LM); T(LM, 22, 114, '貼上提示詞…', 8.5, '#a6aec0', 700);
+    const lc = cursor(L), lr = ripc(L, PU);
+
+    /* ── 右：Claude Code（Claude 桌面版的 Code 分頁，橘色） ── */
+    const R = panel(142, OR), RC = S('g', {}, R);
+    S('rect', { x: 10, y: 10, width: 100, height: 24, rx: 12, fill: '#EEF1F4' }, RC);
+    const hi = S('rect', { x: 13, y: 12.5, width: 46, height: 19, rx: 9.5, fill: '#fff', stroke: '#dfe5f2', 'stroke-width': 1.1 }, RC);
+    T(RC, 36, 26, '聊天', 9.5, INK, 800, 'middle'); const cd1 = T(RC, 84, 26, '</> Code', 9.5, INK, 800, 'middle'), cd2 = T(RC, 84, 26, '</> Code', 9.5, '#fff', 800, 'middle');
+    const rchat = S('g', {}, RC); ln(rchat, 12, 50, 84); ln(rchat, 12, 62, 96); ln(rchat, 12, 74, 62);
+    const rcode = S('g', {}, RC);
+    S('rect', { x: 4, y: 40, width: 112, height: 94, rx: 8, fill: '#fff' }, rcode);
+    T(rcode, 60, 72, 'Claude Code', 12, OR, 800, 'middle'); S('rect', { x: 12, y: 100, width: 96, height: 22, rx: 11, fill: '#fff', stroke: OR, 'stroke-width': 1.6 }, rcode); T(rcode, 22, 114, '貼上提示詞…', 8.5, '#a6aec0', 700); T(rcode, 98, 114, '>_', 9, OR, 800, 'middle');
+    const rc = cursor(R), rr = ripc(R, OR);
+
+    /* 中間的「或」 */
+    const or = G(svg, 130, 80); S('circle', { r: 9, fill: '#fff', stroke: '#c9d3ea', 'stroke-width': 1.5 }, or); T(or, 0, 3.4, '或', 9.5, '#55607a', 800, 'middle');
+
+    const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.15 });
+    /* 初始狀態 */
+    tl.set([LC, RC], { opacity: 1 }, 0).set(lc, { x: 108, y: 126, opacity: 1 }, 0).set(rc, { x: 108, y: 126, opacity: 1 }, 0)
+      .set(LD, { opacity: 0 }, 0).set(LM, { opacity: 0 }, 0).set(n2, { opacity: 0 }, 0).set(n1, { opacity: 1 }, 0).set(lh, { opacity: 0 }, 0).set(lchk, { opacity: 0 }, 0)
+      .set(rcode, { opacity: 0 }, 0).set(rchat, { opacity: 1 }, 0).set(hi, { attr: { x: 13 }, fill: '#fff' }, 0).set(cd2, { opacity: 0 }, 0).set(cd1, { opacity: 1 }, 0);
+    tl.fromTo([LC, RC], { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0);
+    /* 左：選單 → Codex */
+    tl.to(lc, { x: 42, y: 22, duration: 0.7, ease: 'power2.inOut' }, 0.3); click(tl, lc, lr, 42, 22, 1.05);
+    tl.fromTo(LD, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.25 }, 1.15);
+    tl.to(lc, { x: 56, y: 88, duration: 0.6, ease: 'power2.inOut' }, 1.5).to(lh, { opacity: 1, duration: 0.15 }, 2.0);
+    click(tl, lc, lr, 56, 88, 2.2); tl.to(lchk, { opacity: 1, duration: 0.2 }, 2.25);
+    tl.to(LD, { opacity: 0, duration: 0.25 }, 2.6).set(n1, { opacity: 0 }, 2.6).set(n2, { opacity: 1 }, 2.6).to(LM, { opacity: 1, duration: 0.3 }, 2.7);
+    tl.to(lc, { x: 108, y: 126, duration: 0.6 }, 3.2);
+    /* 右：Code 分頁 */
+    tl.to(rc, { x: 80, y: 22, duration: 0.7, ease: 'power2.inOut' }, 0.6); click(tl, rc, rr, 80, 22, 1.45);
+    tl.to(hi, { attr: { x: 61 }, fill: OR, stroke: OR, duration: 0.3, ease: 'power2.out' }, 1.5).set(cd1, { opacity: 0 }, 1.6).set(cd2, { opacity: 1 }, 1.6);
+    tl.to(rchat, { opacity: 0, duration: 0.2 }, 1.6).to(rcode, { opacity: 1, duration: 0.3 }, 1.9).to(rc, { x: 108, y: 126, duration: 0.6 }, 2.6);
+    /* 一起淡出，準備下一輪 */
+    tl.to([LC, RC], { opacity: 0, duration: 0.25 }, 5.6).to({}, { duration: 0.05 });
     return tl;
   }
   /* 3 挑練習、改文字 */
@@ -162,7 +200,7 @@
 
   const STEPS = [
     { t: '建立「沙盒」資料夾', d: '在桌面新增一個資料夾，取名「沙盒」。AI 做的東西都會放在這裡，不會弄亂你的其他檔案。', f: s1 },
-    { t: '開啟 Codex 或 Claude Code', d: '在電腦桌面點兩下 Codex 或 Claude Code 的圖示（二選一，用你有帳號的那個），並在「沙盒」資料夾裡開啟。', f: s2 },
+    { t: '開啟 Codex 或 Claude Code', d: 'ChatGPT 桌面版切到「Codex」，或 Claude 桌面版切到「Code」（二選一），資料夾選「沙盒」。', f: s2 },
     { t: '挑練習，改成你要的內容', d: '下方左邊選一個練習，中間改文字，右邊先預覽動畫。', f: s3 },
     { t: '複製提示詞', d: '選好你用的工具，按橘色大按鈕，整段提示詞就複製好了。', f: s4 },
     { t: '貼上並送出', d: '回到 AI 的對話框，按 Ctrl + V 貼上，再按 Enter 送出。', f: s5 },
@@ -218,6 +256,12 @@
   }
   drawJoin(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawJoin, 150); });
   if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(drawJoin, 100); }).observe(host);
+  /* 「詳細說明與範例」：按任意處（或 Esc）就收起 */
+  const more = document.querySelector('.gmore');
+  if (more) {
+    document.addEventListener('click', e => { if (more.open && !e.target.closest('.gmore summary')) more.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') more.open = false; });
+  }
   /* 卡片進場 */
   if (!reduce) gsap.from('.gcard', { y: 24, opacity: 0, duration: 0.55, stagger: 0.1, ease: 'power2.out', delay: 0.2 });
 })();

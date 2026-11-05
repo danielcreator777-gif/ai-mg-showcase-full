@@ -7,7 +7,7 @@
   const FX = {
     stars(app, v, W, H) {
       const r = rng(11), g = new PIXI.Container(); app.stage.addChild(g); const ps = [];
-      for (let i = 0; i < 150; i++) { const gg = new PIXI.Graphics().circle(0, 0, 1.2 + r() * 3).fill({ color: v.tc }); gg.x = r() * W; gg.y = r() * H; g.addChild(gg); ps.push({ gg, f: 0.6 + r() * 2.4, ph: r() * 6.28 }); }
+      const N = Math.max(20, Math.min(400, parseInt(v.count, 10) || 150)); for (let i = 0; i < N; i++) { const gg = new PIXI.Graphics().circle(0, 0, 1.2 + r() * 3).fill({ color: v.tc }); gg.x = r() * W; gg.y = r() * H; g.addChild(gg); ps.push({ gg, f: 0.6 + r() * 2.4, ph: r() * 6.28 }); }
       return t => ps.forEach(p => { p.gg.alpha = 0.12 + 0.88 * Math.abs(Math.sin(t * p.f + p.ph)); });
     },
     blobs(app, v, W, H) {
@@ -39,13 +39,14 @@
     },
     fireflies(app, v, W, H) {
       const r = rng(21), halo = new PIXI.Container(), core = new PIXI.Container(); app.stage.addChild(halo, core); const ps = [];
-      for (let i = 0; i < 42; i++) { const a = new PIXI.Graphics().circle(0, 0, 16).fill({ color: v.ac, alpha: 0.3 }), b = new PIXI.Graphics().circle(0, 0, 3.2).fill({ color: '#FFFFFF' }); halo.addChild(a); core.addChild(b); ps.push({ a, b, bx: r() * W, by: r() * H, ax: 40 + r() * 120, ay: 30 + r() * 90, fx: 0.15 + r() * 0.35, fy: 0.12 + r() * 0.3, ph: r() * 6.28, fl: 0.8 + r() * 1.8 }); }
+      const N = Math.max(10, Math.min(120, parseInt(v.count, 10) || 42)); for (let i = 0; i < N; i++) { const a = new PIXI.Graphics().circle(0, 0, 16).fill({ color: v.ac, alpha: 0.3 }), b = new PIXI.Graphics().circle(0, 0, 3.2).fill({ color: '#FFFFFF' }); halo.addChild(a); core.addChild(b); ps.push({ a, b, bx: r() * W, by: r() * H, ax: 40 + r() * 120, ay: 30 + r() * 90, fx: 0.15 + r() * 0.35, fy: 0.12 + r() * 0.3, ph: r() * 6.28, fl: 0.8 + r() * 1.8 }); }
       halo.filters = [new PIXI.BlurFilter({ strength: 8, quality: 2 })];
       return t => ps.forEach(p => { const x = p.bx + Math.sin(t * p.fx + p.ph) * p.ax, y = p.by + Math.cos(t * p.fy + p.ph * 1.3) * p.ay, al = 0.15 + 0.85 * Math.pow(Math.sin(t * p.fl + p.ph), 2); p.a.x = p.b.x = x; p.a.y = p.b.y = y; p.a.alpha = p.b.alpha = al; });
     }
   };
 
   /* ---------- 歌詞共用 ---------- */
+  window.__PD.FX = FX;
   const shadow = 'text-shadow:0 4px 24px rgba(0,0,0,.35)';
   const ls1 = v => { const a = lines(v.lyrics).slice(0, 8); return a.length ? a : [' ']; };
   function base(root, v, W, H, arr) {
