@@ -170,27 +170,54 @@
     { t: '到沙盒取成品', d: '在子資料夾裡找到 MP4（透明背景則是 MOV），直接放進剪輯軟體使用。', f: s7 },
   ];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = innerWidth <= 1000;
   STEPS.forEach((st, i) => {
     const li = document.createElement('li'); li.className = 'gstep';
-    li.innerHTML = `<div class="gcard"><div class="gnum">${i + 1}</div><div class="gsvg"></div><div class="gtxt"><h3>${st.t}</h3><p>${st.d}</p></div></div>${i < STEPS.length - 1 ? '<div class="gflow" aria-hidden="true"></div>' : ''}`;
+    const hasFlow = i < STEPS.length - 1 && (narrow || i % 4 !== 3);
+    li.innerHTML = `<div class="gcard"><div class="gnum">${i + 1}</div><div class="gsvg"></div><div class="gtxt"><h3>${st.t}</h3><p>${st.d}</p></div></div>${hasFlow ? '<div class="gflow" aria-hidden="true"></div>' : ''}`;
     host.appendChild(li);
-    const svg = S('svg', { viewBox: '0 0 260 160', role: 'img', 'aria-label': st.t }, li.querySelector('.gsvg'));
+    const svg = S('svg', { viewBox: '0 0 260 160', preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': st.t }, li.querySelector('.gsvg'));
     const tl = st.f(svg); (window.__gtl = window.__gtl || []).push(tl);
     if (reduce) tl.pause(Math.min(tl.duration() - 0.5, 3)); else {
       new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tl.play() : tl.pause()), { threshold: 0.25 }).observe(li);
     }
     const fl = li.querySelector('.gflow');
     if (fl) {
-      const sv = S('svg', { viewBox: '0 0 24 64', width: 24, height: 64 }, fl);
-      const line = S('line', { x1: 12, y1: 0, x2: 12, y2: 50, stroke: BL2, 'stroke-width': 3, 'stroke-dasharray': '6 6', 'stroke-linecap': 'round' }, sv);
-      S('path', { d: 'M5 46 L12 58 L19 46', fill: 'none', stroke: BL2, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, sv);
-      const dot = S('circle', { cx: 12, cy: 0, r: 4.5, fill: OR }, sv);
+      const sv = S('svg', { viewBox: '0 0 44 24', width: 44, height: 24 }, fl);
+      const line = S('line', { x1: 2, y1: 12, x2: 34, y2: 12, stroke: BL2, 'stroke-width': 3, 'stroke-dasharray': '6 6', 'stroke-linecap': 'round' }, sv);
+      S('path', { d: 'M30 5 L40 12 L30 19', fill: 'none', stroke: BL2, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, sv);
+      const dot = S('circle', { cx: 2, cy: 12, r: 3.8, fill: OR }, sv);
       if (!reduce) {
         gsap.to(line, { strokeDashoffset: -24, duration: 1, ease: 'none', repeat: -1 });
-        gsap.fromTo(dot, { attr: { cy: 0 }, opacity: 0 }, { attr: { cy: 50 }, opacity: 1, duration: 1.1, ease: 'power1.in', repeat: -1, repeatDelay: 0.3 });
+        gsap.fromTo(dot, { attr: { cx: 2 }, opacity: 0 }, { attr: { cx: 34 }, opacity: 1, duration: 1.1, ease: 'power1.in', repeat: -1, repeatDelay: 0.3 });
       }
     }
   });
+  /* 第 8 格：素材替換說明 */
+  const note = document.querySelector('.gnote');
+  if (note) { const li = document.createElement('li'); li.className = 'gstep gnote-li'; li.appendChild(note); host.appendChild(li); }
+
+  /* 第 4 → 第 5 張：換行的轉折連接線（桌機 4 欄版才有） */
+  let join = null, joinTl = null;
+  function drawJoin() {
+    if (join) { join.remove(); join = null; } if (joinTl) { joinTl.kill(); joinTl = null; }
+    if (innerWidth <= 1000) return;
+    const li4 = host.children[3], li5 = host.children[4]; if (!li4 || !li5) return;
+    /* 用版面位置（offset）計算，不受卡片進場動畫的位移影響 */
+    const x1 = li4.offsetLeft + li4.offsetWidth / 2, y1 = li4.offsetTop + li4.offsetHeight, x2 = li5.offsetLeft + li5.offsetWidth / 2, y2 = li5.offsetTop, ym = (y1 + y2) / 2;
+    join = S('svg', { class: 'gjoin', 'aria-hidden': 'true' }, host);
+    const d = `M${x1} ${y1} V${ym - 8} Q${x1} ${ym} ${x1 - 8} ${ym} H${x2 + 8} Q${x2} ${ym} ${x2} ${ym + 8} V${y2 - 12}`;
+    const path = S('path', { d, fill: 'none', stroke: BL2, 'stroke-width': 3, 'stroke-dasharray': '6 6', 'stroke-linecap': 'round' }, join);
+    S('path', { d: `M${x2 - 7} ${y2 - 13} L${x2} ${y2 - 2} L${x2 + 7} ${y2 - 13}`, fill: 'none', stroke: BL2, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, join);
+    const dot = S('circle', { r: 4.2, fill: OR }, join), L = path.getTotalLength();
+    if (!reduce) {
+      joinTl = gsap.timeline({ repeat: -1 });
+      joinTl.to(path, { strokeDashoffset: -24, duration: 1, ease: 'none' }, 0);
+      const o = { p: 0 }; joinTl.fromTo(o, { p: 0 }, { p: 1, duration: 1.8, ease: 'power1.inOut', onUpdate() { const pt = path.getPointAtLength(L * o.p); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); } }, 0);
+    }
+  }
+  drawJoin(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawJoin, 150); });
+  if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(drawJoin, 100); }).observe(host);
   /* 卡片進場 */
-  if (!reduce) gsap.from('.gcard', { y: 28, opacity: 0, duration: 0.6, stagger: 0.12, ease: 'power2.out', delay: 0.2 });
+  if (!reduce) gsap.from('.gcard', { y: 24, opacity: 0, duration: 0.55, stagger: 0.1, ease: 'power2.out', delay: 0.2 });
 })();

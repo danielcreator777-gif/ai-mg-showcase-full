@@ -36,7 +36,7 @@
   </div>
 </header>
 
-<div class="wrap tipwrap">
+<div class="wrap tipwrap" hidden>
   <div class="tip" id="tip">
     <div><b>第一次使用：</b>先在桌面建立「沙盒」資料夾，並在那裡開啟 Claude Code 或 Codex。每個練習 AI 都會在沙盒裡開新的子資料夾，不會動到別人的作品。</div>
     <button id="tipClose" type="button" aria-label="關閉提示">知道了</button>
@@ -44,25 +44,31 @@
 </div>
 
 <section class="guide" id="guide">
-  <div class="wrap">
+  <div class="wrap gwrap">
     <div class="ghead">
       <h2>練習步驟 <small>7 步，剩下的交給 AI</small></h2>
       <a class="gcta" href="#practice">直接開始練習 ↓</a>
     </div>
     <ol class="gsteps" id="gsteps"></ol>
     <aside class="gnote" aria-label="素材可以替換">
-      <h3>依使用情境，換成適合的素材</h3>
-      <p>練習預設只用程式畫圖，不用圖片、不放音樂，這樣沒有版權疑慮。實際使用時，可以依節目或活動，換成合適的素材：</p>
+      <h3>依情境換素材</h3>
       <ul class="gchips">
-        <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg><b>背景圖</b><span>換成節目或活動的畫面</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></svg><b>文字內容</b><span>標題、經文、名單、數據</span></li>
-        <li><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="15" r="4"/></svg><b>配色</b><span>配合節目或教會的主色</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M6 19L12 5l6 14M8.5 14h7"/></svg><b>字型</b><span>換成節目指定字型</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><b>音效</b><span>進出場、點擊、完成提示音</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><b>配樂</b><span>輕快、莊重、敬拜氣氛</span></li>
+        <li title="換成節目或活動的畫面"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg><b>背景圖</b></li>
+        <li title="標題、經文、名單、數據"><svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></svg><b>文字</b></li>
+        <li title="配合節目或教會的主色"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="15" r="4"/></svg><b>配色</b></li>
+        <li title="換成節目指定字型"><svg viewBox="0 0 24 24"><path d="M6 19L12 5l6 14M8.5 14h7"/></svg><b>字型</b></li>
+        <li title="進出場、點擊、完成提示音"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><b>音效</b></li>
+        <li title="輕快、莊重、敬拜氣氛"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><b>配樂</b></li>
       </ul>
-      <p class="gnote-how"><b>怎麼換：</b>文字、顏色、長度和音效開關，直接在下方欄位和「更多設定」改。背景圖、配樂、字型這類檔案，請放進 AI 開的子資料夾，再在提示詞最後補一句，例如：「背景改用 bg.jpg」、「配樂改用 bgm.mp3，音量調低」、「字型改用 XXX」。</p>
-      <p class="gnote-warn">提醒：圖片、音樂、字型請確認有使用授權（自己拍攝、自己製作，或授權可商用），避免侵權。</p>
+      <p class="gnote-short">文字、顏色、音效：直接在欄位改。背景圖、配樂、字型：放進子資料夾，再在提示詞最後補一句。</p>
+      <details class="gmore">
+        <summary>詳細說明與範例</summary>
+        <div class="gmore-body">
+          <p>練習預設只用程式畫圖，不用圖片、不放音樂，這樣沒有版權疑慮。實際使用時，可以依節目或活動，把<b>背景圖、文字內容、配色、字型、音效、配樂</b>換成適合的素材。</p>
+          <p><b>怎麼換：</b>文字、顏色、長度和音效開關，直接在下方欄位和「更多設定」改。背景圖、配樂、字型這類檔案，請放進 AI 開的子資料夾，再在提示詞最後補一句，例如：「背景改用 bg.jpg」、「配樂改用 bgm.mp3，音量調低」、「字型改用 XXX」。</p>
+          <p class="gnote-warn">提醒：圖片、音樂、字型請確認有使用授權（自己拍攝、自己製作，或授權可商用），避免侵權。</p>
+        </div>
+      </details>
     </aside>
   </div>
 </section>
