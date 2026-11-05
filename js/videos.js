@@ -63,6 +63,45 @@
       refreshMenu(x);
     }
   }
+  /* ---------- YouTube 影片（沒有定位點，直接嵌入） ----------
+     after：放在某支本機影片的下面（填該影片檔名）；沒有 after 的集中放在最後的「AI 教學 MG 動畫」分類。 */
+  const YT = [
+    { id: 'bNASuQ-PXGM', title: '#32 不會忘記的行程管家', desc: '《AI輕鬆學》#32（YouTube 版），接在 #31 之後。', after: '#31 AI輕鬆學_電腦裡的AI整理師.mp4' },
+    { id: 't-EtTr-iW6Y', title: '教會AI實戰營_Codex實戰應用', desc: '教會 AI 實戰營：Codex 實戰應用（YouTube 版）。', after: '#31 AI輕鬆學_電腦裡的AI整理師.mp4' },
+    { id: 'ssvr3hJrthA', title: '使用AI Agent 前資安課 MG動畫01', desc: 'AI Agent 使用前要先知道的資安觀念（MG 動畫 01）。對應常見問題的「AI 資安與隱私」。' },
+    { id: 'unGEh2Obknw', title: 'Skills是什麼?和提示詞有什麼不同。', desc: '說明 Skills 是什麼，以及它和提示詞（Prompt）有什麼不同。對應常見問題的「AI Agent」與「提示詞怎麼寫」。' },
+  ];
+  if (YT.length) {
+    const ytBuild = (y, sid) => {
+      const a = document.createElement('a'); a.className = 'mitem'; a.href = '#' + sid;
+      a.innerHTML = `<img src="https://i.ytimg.com/vi/${y.id}/mqdefault.jpg" alt=""><div><b>${esc(y.title)}</b><small>YouTube 影片</small></div>`;
+      a.onclick = e => { e.preventDefault(); document.getElementById(sid).scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + sid); };
+      const el = document.createElement('section'); el.className = 'vsec yt'; el.id = sid;
+      el.innerHTML = `<div class="vsec-head"><h2 class="vt">${esc(y.title)}</h2><div class="chips"><span class="vchip o">YouTube</span></div></div>
+        <p class="vdesc">${esc(y.desc)}</p>
+        <div class="vbody"><div class="vp"><div class="vyt"><iframe src="https://www.youtube-nocookie.com/embed/${y.id}?rel=0" title="${esc(y.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p class="vyt-link"><a href="https://youtu.be/${y.id}" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></p></div></div>`;
+      return { a, el };
+    };
+    const tail = {};   // 每支本機影片後面已插入到哪個元素（維持順序）
+    let n = 0, hasTail = false;
+    YT.forEach(y => {
+      const sid = 'yt' + (++n), { a, el } = ytBuild(y, sid), host = y.after && vids.find(v => v.file === y.after);
+      if (host) {
+        const t = tail[y.after] || { m: host.menu, s: host.el };
+        t.m.after(a); t.s.after(el); tail[y.after] = { m: a, s: el };
+      } else {
+        if (!hasTail) {
+          menu.insertAdjacentHTML('beforeend', `<div class="mcat">AI 教學 MG 動畫（YouTube）</div>`);
+          list.insertAdjacentHTML('beforeend', `<h2 class="vcat-title" id="cat-youtube">AI 教學 MG 動畫（YouTube）</h2>`);
+          hasTail = true;
+        }
+        menu.appendChild(a); list.appendChild(el);
+      }
+    });
+    $('#vCount').textContent = `${vids.length + YT.length} 支影片`;
+    const ym = location.hash.match(/^#(yt\d+)$/); if (ym) setTimeout(() => { const t = document.getElementById(ym[1]); t && t.scrollIntoView({ behavior: 'instant', block: 'start' }); window.scrollBy(0, 1); setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 300); }, 600);
+  }
   function poster(file) { return 'assets/videos/posters/' + encodeURIComponent(file.replace(/\.[^.]+$/, '')) + '.jpg'; }
   function refreshMenu(x) {
     $('b', x.menu).textContent = x.v.title;

@@ -180,3 +180,17 @@
 .hv-link:hover{text-decoration:underline}
 @media (max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:26px}}
 
+/* 頁首影片切換清單 */
+.hv-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.hv-list button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#E6EEFF;border-radius:12px;padding:7px 12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)}
+.hv-list button span{flex:none;background:rgba(255,255,255,.2);color:#fff;font-size:12px;letter-spacing:.1em;padding:2px 9px;border-radius:99px}
+.hv-list button:hover{background:rgba(255,255,255,.16)}
+.hv-list button.on{background:rgba(255,138,43,.22);border-color:#FF8A2B;color:#fff}
+.hv-list button.on span{background:#FF8A2B}
+
+/* 問答裡的影片 */
+.fvid{margin:12px 0 4px;max-width:560px}
+.fvid-frame{position:relative;width:100%;aspect-ratio:16/9;background:#0B1730;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.fvid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fvid-cap{margin:6px 0 0;font-size:13.5px;color:var(--ink2)}
+.fvid-cap a{color:#1450B8;font-weight:700}

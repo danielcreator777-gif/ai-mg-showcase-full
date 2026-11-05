@@ -1,5 +1,5 @@
 /* 應用練習：三欄一屏，桌面版不用捲動整頁 */
-body.ppage{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+body.ppage{display:block}
 .phero{background:linear-gradient(120deg,#0B2E78 0%,#1450B8 45%,#2F86E8 100%);color:#fff;padding:10px 0}
 .phero .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .phero h1{font-size:24px;font-weight:800;margin:0;letter-spacing:.04em}
@@ -11,7 +11,7 @@ body.ppage{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 .tip[hidden]{display:none}
 .tip button{flex:none;border:1px solid #E8B27A;background:#fff;border-radius:8px;padding:3px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#8A4A10}
 
-.app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,390px) minmax(270px,330px) minmax(0,1fr);gap:12px;padding-top:10px;padding-bottom:12px}
+.app{height:calc(100vh - 56px - 8px);min-height:600px;scroll-margin-top:60px;display:grid;grid-template-columns:minmax(300px,390px) minmax(270px,330px) minmax(0,1fr);gap:12px;padding-top:10px;padding-bottom:12px}
 .col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;min-height:0;min-width:0;box-shadow:var(--shadow)}
 .col h2{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:17px;flex:none}
 .col h2>span{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
@@ -81,7 +81,7 @@ body.ppage{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 .copynote[hidden]{display:none}
 .prompt{flex:1;min-height:70px;width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:10px;font:12.5px/1.6 'Cascadia Mono','Consolas','Microsoft JhengHei',monospace;background:#0F1A33;color:#E6EDFB;resize:none}
 
-body.ppage .foot{display:none}
+body.ppage .foot{display:block}
 
 /* 較矮的螢幕再壓縮一點 */
 @media (max-height:760px){
@@ -101,4 +101,35 @@ body.ppage .foot{display:none}
   .prompt{height:200px;flex:none}
   body.ppage .foot{display:block}
   .tip{flex-direction:column;align-items:flex-start}
+}
+
+/* ===== 練習步驟（SVG 流程動畫） ===== */
+.guide{padding:30px 0 20px;background:linear-gradient(180deg,#EEF3FB 0%,#F4F7FC 100%);border-bottom:1px solid var(--line)}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:860px;margin:0 auto 18px}
+.ghead h2{margin:0;font-size:clamp(22px,2.6vw,30px)}
+.ghead h2 small{font-size:15px;font-weight:600;color:var(--ink2);margin-left:8px}
+.gcta{background:var(--orange);color:#fff;text-decoration:none;font-weight:800;border-radius:99px;padding:8px 18px;font-size:15px;box-shadow:0 4px 14px rgba(255,138,43,.35)}
+.gsteps{list-style:none;margin:0 auto;padding:0;max-width:860px}
+.gstep{display:flex;flex-direction:column;align-items:center}
+.gcard{position:relative;width:100%;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px 26px 14px 14px;box-shadow:var(--shadow)}
+.gnum{position:absolute;left:-14px;top:-14px;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(255,138,43,.45);z-index:2}
+.gsvg{width:260px;aspect-ratio:260/160;border-radius:14px;overflow:hidden;background:#EEF3FB}
+.gsvg svg{display:block;width:100%;height:100%}
+.gtxt h3{margin:0 0 6px;font-size:clamp(18px,2vw,22px)}
+.gtxt p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.7}
+.gflow{height:52px;display:grid;place-items:center}
+.gnote{max-width:860px;margin:26px auto 0;background:#FFF8EE;border:2px dashed #FFC999;border-radius:22px;padding:20px 24px}
+.gnote h3{margin:0 0 8px;font-size:20px}
+.gnote p{margin:0 0 10px;color:#4a4350;font-size:15.5px;line-height:1.75}
+.gchips{list-style:none;margin:12px 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gchips li{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;background:#fff;border:1px solid #FFE0BD;border-radius:14px;padding:10px 12px}
+.gchips svg{grid-row:1/3;width:34px;height:34px;fill:none;stroke:var(--orange);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gchips b{font-size:15px}
+.gchips span{font-size:13px;color:var(--ink2);line-height:1.4}
+.gnote-how{background:#fff;border-radius:12px;padding:10px 14px}
+.gnote-warn{font-size:14px!important;color:#8A4A10!important;margin:0!important}
+@media (max-width:760px){
+  .gcard{grid-template-columns:1fr;padding:14px}
+  .gsvg{width:100%}
+  .gchips{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

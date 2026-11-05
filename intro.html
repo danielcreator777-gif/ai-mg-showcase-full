@@ -40,12 +40,15 @@
       <a class="btn" href="#flow">AI 製作流程</a>
     </div>
     </div>
-    <div class="hero-vid">
-      <div class="hv-tag"><span>影片</span>AI輕鬆學#31 MG動畫製作流程分享</div>
-      <div class="hv-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/18UitLrywFM?rel=0" title="AI輕鬆學#31 MG動畫製作流程分享" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="hero-vid" id="heroVid">
+      <div class="hv-list" role="tablist" aria-label="選擇影片">
+        <button type="button" role="tab" class="on" data-id="18UitLrywFM" data-title="AI輕鬆學#31 MG動畫製作流程分享"><span>影片 1</span>AI輕鬆學#31 MG動畫製作流程分享</button>
+        <button type="button" role="tab" data-id="iQS1O0zj_2Q" data-title="MG動畫解說入門 3D版(未修改轉場點版本)"><span>影片 2</span>MG動畫解說入門 3D版(未修改轉場點版本)</button>
       </div>
-      <a class="hv-link" href="https://youtu.be/18UitLrywFM" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+      <div class="hv-frame">
+        <iframe id="hvFrame" src="https://www.youtube-nocookie.com/embed/18UitLrywFM?rel=0" title="AI輕鬆學#31 MG動畫製作流程分享" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <a class="hv-link" id="hvLink" href="https://youtu.be/18UitLrywFM" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
     </div>
     </div>
   </div>
@@ -126,6 +129,18 @@
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/site-fx.js"></script>
 <script src="js/intro.js"></script>
+<script>
+(function () {
+  const box = document.getElementById('heroVid'); if (!box) return;
+  const fr = document.getElementById('hvFrame'), lk = document.getElementById('hvLink');
+  box.querySelector('.hv-list').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.classList.contains('on')) return;
+    box.querySelectorAll('.hv-list button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    fr.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?rel=0'; fr.title = b.dataset.title;
+    lk.href = 'https://youtu.be/' + b.dataset.id;
+  });
+})();
+</script>
 <script src="js/site-close.js"></script>
 </body>
 </html>
