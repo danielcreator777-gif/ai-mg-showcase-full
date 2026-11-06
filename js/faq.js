@@ -9,20 +9,22 @@
 
   /* ===================== 問答資料 ===================== */
   const CATS = [
-    { id: 'start', name: '新手上路', ic: '🚀' },
-    { id: 'agent', name: 'AI Agent', ic: '🤖' },
-    { id: 'model', name: 'AI 模型與 Token', ic: '🧠' },
-    { id: 'security', name: 'AI 資安與隱私', ic: '🛡️' },
-    { id: 'prompt', name: '提示詞怎麼寫', ic: '✍️' },
-    { id: 'church', name: '教會與事工應用', ic: '⛪' },
     { id: 'basic', name: 'MG・基本概念', ic: '💡' },
     { id: 'cost', name: 'MG・成本與時間', ic: '⏱️' },
     { id: 'quality', name: 'MG・品質與修改', ic: '🎯' },
     { id: 'tech', name: 'MG・技術與輸出', ic: '🛠️' },
     { id: 'legal', name: 'MG・版權與安全', ic: '🔒' },
     { id: 'people', name: 'MG・人力與導入', ic: '👥' },
-    { id: 'trouble', name: '狀況排除', ic: '🧯' },
+    { id: 'trouble', name: 'MG・狀況排除', ic: '🧯' },
+    { id: 'video', name: '影片專區', ic: '▶️' },
+    { id: 'start', name: '新手上路', ic: '🚀' },
+    { id: 'agent', name: 'AI Agent', ic: '🤖' },
+    { id: 'model', name: 'AI 模型與 Token', ic: '🧠' },
+    { id: 'security', name: 'AI 資安與隱私', ic: '🛡️' },
+    { id: 'prompt', name: '提示詞怎麼寫', ic: '✍️' },
+    { id: 'church', name: '教會與事工應用', ic: '⛪' },
   ];
+
   const QA = [
     // ---------- 基本概念 ----------
     { c: 'basic', q: 'MG 是什麼？跟一般動畫、剪輯特效有什麼不同？', a: `<p>MG（Motion Graphics，動態圖像）主角是<b>資訊</b>：文字、圖示、數字、流程、地圖。目的是幫觀眾看懂、記住重點，例如姓名標、重點字卡、動態圖表、經文卡。</p><p>它不是以角色演戲為主的卡通，也不是剪輯軟體裡套用的轉場特效。詳細比較可看 <a href="intro.html#what">MG動態介紹</a>。</p>` },
@@ -91,7 +93,7 @@
 
     // ---------- AI 模型與 Token ----------
     { c: 'model', q: 'AI 模型是什麼？Claude、GPT、Gemini 是同一個東西嗎？', a: `<p><b>模型是 AI 的「大腦」</b>，網站或 App 是它的「外殼」。</p><p>Claude（Anthropic）、GPT（OpenAI）、Gemini（Google）是<b>不同公司訓練的不同大腦</b>，各有擅長；同一家也會有好幾個等級。</p>` },
-    { c: 'model', q: '不同模型差在哪？要怎麼選？', a: `<p>主要差三件事：<b>聰明程度、速度、價格</b>。越強的通常越慢、越貴。</p><ul><li>日常問答、整理文字：中階或小型就夠。</li><li>複雜、多步驟的工作（做影片、寫程式）：用比較強的。</li><li>大量簡單的批次工作：小型模型又快又省。</li></ul><p>型號常常更新，不用背名字。</p>` },
+    { c: 'model', q: '不同模型差在哪？要怎麼選？', a: `<p>主要差三件事：<b>聰明程度、速度、價格</b>。越強的通常越慢、越貴。</p><ul><li>日常問答、整理文字：中階或小型就夠。</li><li>複雜、多步驟的工作（做影片、寫程式）：用比較強的。</li><li>大量簡單的批次工作：小型模型又快又省。</li></ul><p>型號常常更新，不用背名字。</p><div class="fvid portrait"><div class="fvid-frame"><iframe src="https://www.youtube-nocookie.com/embed/1_QvuM1wEjA?rel=0" title="AI模型等級這麼多怎麼選" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="fvid-cap">▶ 短影音：AI模型等級這麼多怎麼選　<a href="https://youtube.com/shorts/1_QvuM1wEjA" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></p></div>` },
     { c: 'model', top: true, q: 'Token 是什麼？', a: `<p>AI 讀寫文字不是一個字一個字算，而是切成一小塊一小塊，這一小塊就叫 <b>Token</b>。</p><p>可以想成「AI 的計字單位」，同時也是<b>計費</b>和<b>長度限制</b>的單位。</p><p>粗估：一個中文字約 1～2 個 Token，英文一個單字約 1～2 個 Token，實際依模型而異。</p>` },
     { c: 'model', q: '為什麼要在意 Token？', a: `<ul><li><b>錢</b>：依用量計費的服務，你送進去的字和 AI 回的字都算錢。</li><li><b>上限</b>：AI 一次能「看」的量有限（叫做上下文長度），超過就看不完。</li></ul><p>訂閱制通常是用「額度」或「次數」限制，不是一個字一個字算錢。</p>` },
     { c: 'model', q: '什麼是「上下文」？為什麼聊很久，AI 會忘記前面的事？', a: `<p>AI 只能看到<b>這次對話目前放得進去的內容</b>，像一張桌面：放滿了，舊的資料就會被擠掉或壓縮。</p><p>聊越久，AI 會越慢、越貴、越容易搞混。做法：</p><ul><li>新任務<b>開新對話</b>。</li><li>重要規則再貼一次。</li><li>請 AI 把目前進度寫成<b>一段摘要</b>，帶到新對話裡繼續。</li></ul>` },
@@ -138,6 +140,20 @@
     { c: 'trouble', q: '渲染很慢，或電腦卡住？', a: `<ul><li>影片越長、尺寸越大越慢，先用<b>較短秒數或較小尺寸</b>試做。</li><li>有 NVIDIA 顯示卡通常快很多。</li><li>先關掉其他大型程式。</li></ul>` },
     { c: 'trouble', q: '預覽有動畫，但成品和預覽不太一樣？', a: `<p>預覽是<b>示意</b>，AI 依提示詞實作，細節會有些差異。想更接近：把規格寫清楚（秒數、位置），或請 AI 把成品畫面和預覽比對後再調整。</p>` },
   ];
+  /* ---------- 影片專區：每支影片都有對應的問答 ---------- */
+  const ytq = (id, title, portrait) => `<div class="fvid${portrait ? ' portrait' : ''}"><div class="fvid-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="fvid-cap">▶ 影片：${title}　<a href="https://youtu.be/${id}" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></p></div>`;
+  const more = (term, label) => `<p class="fvid-rel">相關問答：<a href="?q=${encodeURIComponent(term)}">搜尋「${label || term}」</a>　<a href="videos.html">更多影片：MG影片範例</a></p>`;
+  const VIDEOQ = [
+    { c: 'video', top: true, q: '有沒有一支影片，可以快速看完 GOODTV 的 MG 動畫介紹？', a: `<p>有。這是「GOODTV MG動畫完整版 V5」，介紹 GOODTV 的 MG 動畫，適合先從這支開始看。</p>${ytq('sqx1fN2JTpw', 'GOODTV MG動畫完整版V5')}${more('MG', 'MG')}` },
+    { c: 'video', q: 'AI 是怎麼一步步做出 MG 動畫的？有實際的製作過程可以看嗎？', a: `<p>可以看《AI輕鬆學》#31 的「MG動畫製作流程分享」，從流程到成果都有說明。</p>${ytq('18UitLrywFM', 'AI輕鬆學#31 MG動畫製作流程分享')}${more('流程', '流程')}` },
+    { c: 'video', q: 'MG 動畫可以做成 3D 的嗎？有沒有入門影片？', a: `<p>可以做 3D 效果。這支「MG動畫解說入門 3D版」可以先看看。</p>${ytq('iQS1O0zj_2Q', 'MG動畫解說入門 3D版(未修改轉場點版本)')}${more('3D', '3D')}` },
+    { c: 'video', q: '《AI輕鬆學》#32「不會忘記的行程管家」在哪裡看？', a: `<p>這是《AI輕鬆學》第 32 集，YouTube 版在這裡。</p>${ytq('bNASuQ-PXGM', '#32 不會忘記的行程管家')}${more('AI輕鬆學', 'AI輕鬆學')}` },
+    { c: 'video', q: '教會 AI 實戰營的「Codex 實戰應用」有影片可以看嗎？', a: `<p>有，這是「教會AI實戰營_Codex實戰應用」的 YouTube 版。</p>${ytq('t-EtTr-iW6Y', '教會AI實戰營_Codex實戰應用')}${more('Codex', 'Codex')}` },
+    { c: 'video', q: '使用 AI Agent 之前，有沒有資安的入門影片？', a: `<p>有，這支用 MG 動畫說明使用 AI Agent 前要先知道的資安觀念。</p>${ytq('ssvr3hJrthA', '使用AI Agent 前資安課 MG動畫01')}${more('資安', '資安')}` },
+    { c: 'video', q: 'Skills 是什麼？有沒有影片可以看？', a: `<p>有，這支說明 Skills 是什麼，以及它和提示詞有什麼不同。</p>${ytq('unGEh2Obknw', 'Skills是什麼?和提示詞有什麼不同。')}${more('Skills', 'Skills')}` },
+    { c: 'video', q: 'AI 模型等級這麼多，有沒有短影音說明怎麼選？', a: `<p>有，這是一支直式短影音（YouTube Shorts）。</p>${ytq('1_QvuM1wEjA', 'AI模型等級這麼多怎麼選', true)}${more('模型', '模型')}` },
+  ];
+  QA.push(...VIDEOQ);
   QA.sort((a, b) => CATS.findIndex(c => c.id === a.c) - CATS.findIndex(c => c.id === b.c));
   QA.forEach((x, i) => x.n = i + 1);
 
@@ -189,10 +205,12 @@
 
   /* ===================== 分類、檢索、清單 ===================== */
   const GROUPS = [
+    { name: 'MG 動畫', ids: ['basic', 'cost', 'quality', 'tech', 'legal', 'people', 'trouble'] },
+    { name: '影片', ids: ['video'] },
     { name: 'AI 新手入門', ids: ['start', 'agent', 'model', 'security', 'prompt', 'church'] },
-    { name: 'MG 動畫與應用練習', ids: ['basic', 'cost', 'quality', 'tech', 'legal', 'people', 'trouble'] },
   ];
-  const HOT = ['Token', 'API 金鑰', 'Agent', '沙盒', '幻覺', '提示詞', '隱私', '費用', '版權', '沒有聲音'];
+
+  const HOT = ['影片', 'MG', 'Token', 'API 金鑰', 'Agent', '沙盒', '幻覺', '提示詞', '隱私', '費用', '版權', '沒有聲音'];
   /* 同義詞：輸入其中一個詞，也會找到同組的其他詞（新手不一定知道正確名稱） */
   const SYN = [
     ['token', '代幣', '詞元', '計字', '用量'],

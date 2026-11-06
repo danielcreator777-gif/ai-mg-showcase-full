@@ -23,7 +23,9 @@
   try { const local = JSON.parse(localStorage.getItem(LS) || 'null'); if (!serverOK && local) cat = local; } catch { }
   cat.cats ||= []; cat.videos ||= {};
   if (!cat.cats.find(c => c.id === 'new')) cat.cats.push({ id: 'new', name: '其他（新加入的影片）' });
-  for (const f of files) cat.videos[f.file] ||= { cat: 'new', title: f.file.replace(/\.[^.]+$/, ''), desc: '', cues: [] };
+  /* 只顯示已整理進目錄（catalog）的影片；資料夾裡新放進去、還沒整理的檔案預設不顯示。需要時網址加 ?all=1 才會列在「其他（新加入的影片）」。 */
+  const SHOW_NEW = new URLSearchParams(location.search).has('all');
+  for (const f of files) if (cat.videos[f.file] || SHOW_NEW) cat.videos[f.file] ||= { cat: 'new', title: f.file.replace(/\.[^.]+$/, ''), desc: '', cues: [] };
   const exist = new Set(files.map(f => f.file));
   const ids = new Map();
   const vids = cat.cats.flatMap(c => Object.entries(cat.videos).filter(([f, v]) => v.cat === c.id && exist.has(f)).map(([f, v]) => ({ file: f, v, c })));
@@ -66,10 +68,12 @@
   /* ---------- YouTube 影片（沒有定位點，直接嵌入） ----------
      after：放在某支本機影片的下面（填該影片檔名）；沒有 after 的集中放在最後的「AI 教學 MG 動畫」分類。 */
   const YT = [
-    { id: 'bNASuQ-PXGM', title: '#32 不會忘記的行程管家', desc: '《AI輕鬆學》#32（YouTube 版），接在 #31 之後。', after: '#31 AI輕鬆學_電腦裡的AI整理師.mp4' },
-    { id: 't-EtTr-iW6Y', title: '教會AI實戰營_Codex實戰應用', desc: '教會 AI 實戰營：Codex 實戰應用（YouTube 版）。', after: '#31 AI輕鬆學_電腦裡的AI整理師.mp4' },
-    { id: 'ssvr3hJrthA', title: '使用AI Agent 前資安課 MG動畫01', desc: 'AI Agent 使用前要先知道的資安觀念（MG 動畫 01）。對應常見問題的「AI 資安與隱私」。' },
-    { id: 'unGEh2Obknw', title: 'Skills是什麼?和提示詞有什麼不同。', desc: '說明 Skills 是什麼，以及它和提示詞（Prompt）有什麼不同。對應常見問題的「AI Agent」與「提示詞怎麼寫」。' },
+    { id: 'sqx1fN2JTpw', qa: 'MG', title: 'GOODTV × MG 動畫介紹（完整版 V5）', desc: 'GOODTV MG 動畫介紹完整版 V5（YouTube 版），取代先前的 v4 版本。', replace: 'GOODTV_MG動畫完整版_v4.mp4' },
+    { id: '1_QvuM1wEjA', qa: '模型', title: 'AI模型等級這麼多怎麼選', desc: 'AI 模型等級這麼多，要怎麼選？（直式短影音，YouTube Shorts）。對應常見問題的「AI 模型與 Token」。', after: '雷恩抽色_9x16_upload.mp4', portrait: true },
+    { id: 'bNASuQ-PXGM', qa: 'AI輕鬆學', title: '#32 不會忘記的行程管家', desc: '《AI輕鬆學》#32（YouTube 版），接在 #31 之後。', after: '#31 AI輕鬆學_電腦裡的AI整理師.mp4' },
+    { id: 't-EtTr-iW6Y', qa: 'Codex', title: '教會AI實戰營_Codex實戰應用', desc: '教會 AI 實戰營：Codex 實戰應用（YouTube 版）。', after: '#31 AI輕鬆學_電腦裡的AI整理師.mp4' },
+    { id: 'ssvr3hJrthA', qa: '資安', title: '使用AI Agent 前資安課 MG動畫01', desc: 'AI Agent 使用前要先知道的資安觀念（MG 動畫 01）。對應常見問題的「AI 資安與隱私」。' },
+    { id: 'unGEh2Obknw', qa: 'Skills', title: 'Skills是什麼?和提示詞有什麼不同。', desc: '說明 Skills 是什麼，以及它和提示詞（Prompt）有什麼不同。對應常見問題的「AI Agent」與「提示詞怎麼寫」。' },
   ];
   if (YT.length) {
     const ytBuild = (y, sid) => {
@@ -77,17 +81,21 @@
       a.innerHTML = `<img src="https://i.ytimg.com/vi/${y.id}/mqdefault.jpg" alt=""><div><b>${esc(y.title)}</b><small>YouTube 影片</small></div>`;
       a.onclick = e => { e.preventDefault(); document.getElementById(sid).scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + sid); };
       const el = document.createElement('section'); el.className = 'vsec yt'; el.id = sid;
-      el.innerHTML = `<div class="vsec-head"><h2 class="vt">${esc(y.title)}</h2><div class="chips"><span class="vchip o">YouTube</span></div></div>
+      el.innerHTML = `<div class="vsec-head"><h2 class="vt">${esc(y.title)}</h2><div class="chips"><span class="vchip o">YouTube</span>${y.portrait ? '<span class="vchip o">9:16 直式</span>' : ''}</div></div>
         <p class="vdesc">${esc(y.desc)}</p>
-        <div class="vbody"><div class="vp"><div class="vyt"><iframe src="https://www.youtube-nocookie.com/embed/${y.id}?rel=0" title="${esc(y.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p class="vqa">對應問答：<a href="faq.html?cat=video">影片專區</a>${y.qa ? ` ・ <a href="faq.html?q=${encodeURIComponent(y.qa)}">搜尋「${esc(y.qa)}」</a>` : ''}</p>
+        <div class="vbody"><div class="vp"><div class="vyt${y.portrait ? ' portrait' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${y.id}?rel=0" title="${esc(y.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
         <p class="vyt-link"><a href="https://youtu.be/${y.id}" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></p></div></div>`;
       return { a, el };
     };
     const tail = {};   // 每支本機影片後面已插入到哪個元素（維持順序）
-    let n = 0, hasTail = false;
+    let n = 0, hasTail = false; const swapped = {};
     YT.forEach(y => {
-      const sid = 'yt' + (++n), { a, el } = ytBuild(y, sid), host = y.after && vids.find(v => v.file === y.after);
-      if (host) {
+      const sid = 'yt' + (++n), { a, el } = ytBuild(y, sid), host = y.after && vids.find(v => v.file === y.after), old = y.replace && vids.find(v => v.file === y.replace);
+      if (old) {   // 換版：放在舊版的位置，舊版隱藏（檔案與定位點資料都保留）
+        old.menu.before(a); old.el.before(el);
+        old.menu.hidden = true; old.el.hidden = true; old.menu.style.display = 'none'; old.el.style.display = 'none'; if (old.video) old.video.pause(); old.hidden = true; swapped[y.replace] = sid;
+      } else if (host) {
         const t = tail[y.after] || { m: host.menu, s: host.el };
         t.m.after(a); t.s.after(el); tail[y.after] = { m: a, s: el };
       } else {
@@ -99,7 +107,8 @@
         menu.appendChild(a); list.appendChild(el);
       }
     });
-    $('#vCount').textContent = `${vids.length + YT.length} 支影片`;
+    $('#vCount').textContent = `${vids.filter(x => !x.hidden).length + YT.length} 支影片`;
+    window.__ytSwapped = swapped;
     const ym = location.hash.match(/^#(yt\d+)$/); if (ym) setTimeout(() => { const t = document.getElementById(ym[1]); t && t.scrollIntoView({ behavior: 'instant', block: 'start' }); window.scrollBy(0, 1); setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 300); }, 600);
   }
   function poster(file) { return 'assets/videos/posters/' + encodeURIComponent(file.replace(/\.[^.]+$/, '')) + '.jpg'; }
@@ -335,7 +344,11 @@
 
   /* ---------- 網址 #v3/2 直接跳到第 3 支影片的第 2 個定位點 ---------- */
   const fm = location.hash.match(/^#file=([^/]+)(?:\/(\d+))?/);   // 其他頁用檔名連結：videos.html#file=<檔名>
-  if (fm) { const x = vids.find(v => v.file === decodeURIComponent(fm[1])); if (x) setTimeout(() => go(x.id, fm[2] ? +fm[2] : 0, false), 500); }
+  if (fm) {
+    const fn = decodeURIComponent(fm[1]), x = vids.find(v => v.file === fn), sw = window.__ytSwapped && window.__ytSwapped[fn];
+    if (sw) setTimeout(() => { const t = document.getElementById(sw); t && t.scrollIntoView({ behavior: 'instant', block: 'start' }); window.scrollBy(0, 1); setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 300); }, 600);
+    else if (x) setTimeout(() => go(x.id, fm[2] ? +fm[2] : 0, false), 500);
+  }
   const m = location.hash.match(/^#(v\d+)(?:\/(\d+))?/);
   if (m) setTimeout(() => go(m[1], m[2] ? +m[2] : 0, false), 500);
 })();
