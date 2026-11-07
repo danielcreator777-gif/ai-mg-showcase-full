@@ -203,3 +203,24 @@ html{scroll-padding-top:170px}
 .vqa{margin:6px 0 10px;font-size:14px;color:var(--ink2)}
 .vqa a{color:#1450B8;font-weight:700}
 .mitem[hidden],.vsec[hidden]{display:none!important}
+
+/* ---------- 手機導覽列：選單按鈕（≤760px） ---------- */
+.nav-burger{display:none}
+@media (max-width:760px){
+  .sitenav{margin:6px 8px 0;top:6px;border-radius:16px}
+  .sitenav-in{height:auto;min-height:52px;flex-wrap:wrap;overflow:visible;padding:6px 8px;gap:6px;align-items:center}
+  .sitenav .brand{order:1;font-size:14px;margin:0;padding:6px;max-width:33vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sitenav .grow{order:2;flex:1;min-width:0}
+  .sitenav .nav-count{order:3;position:static;margin:0;padding:4px 9px;font-size:13px}
+  .sitenav .nav-count .nc-time{font-size:14px;min-width:4.6em}
+  .nav-burger{order:4;display:flex;align-items:center;gap:6px;flex:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:800;font-size:14px;padding:7px 10px;border-radius:12px;cursor:pointer}
+  .nav-burger svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+  .sitenav-in > a:not(.brand){display:none;order:5}
+  .sitenav.open .sitenav-in > a:not(.brand){display:flex;align-items:center;flex:1 1 100%;font-size:16px;padding:13px 14px;border-radius:12px}
+  .sitenav.open .sitenav-in{padding-bottom:10px}
+  .sitenav a .ni{width:20px;height:20px;margin-right:10px}
+  .sitenav-in .edit-tg,.sitenav-in .save-state{display:none}
+  .sitenav.open{background:linear-gradient(180deg,#16347A 0%,#0B1E4A 100%)!important;box-shadow:0 18px 40px rgba(2,10,35,.55)!important}
+  .sitenav.open .sitenav-in > a:not(.brand):not(.on){color:#E6EEFF;background:rgba(255,255,255,.06)}
+}
+@media (max-width:900px){.vbody,.vsec.portrait .vbody{grid-template-columns:minmax(0,1fr)}.vsec,.vp,.cues,.vmain{min-width:0;max-width:100%}.vp video{max-width:100%}}

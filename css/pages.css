@@ -198,3 +198,4 @@
 .fvid.portrait .fvid-frame{aspect-ratio:9/16}
 .fvid-rel{margin:10px 0 2px;font-size:14px;color:var(--ink2)}
 .fvid-rel a{color:#1450B8;font-weight:700;margin-right:10px}
+@media (max-width:760px){.faqbar{position:static}.fhot{display:none}}

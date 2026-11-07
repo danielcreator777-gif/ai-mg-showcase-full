@@ -282,3 +282,5 @@ html{scroll-padding-top:150px}
 #featModal .fm-top button{border:0;background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:10px;font-size:16px;cursor:pointer}
 #featModal iframe{flex:1;width:100%;border:0;background:#FBF7F0}
 
+/* 手機：Pixi 預設會把畫布設成 touch-action:none，手指放在上面就滑不動頁面。改成只擋橫向、保留上下捲動 */
+canvas{touch-action:pan-y!important}
