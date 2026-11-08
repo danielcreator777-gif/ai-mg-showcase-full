@@ -73,6 +73,8 @@ h1 em{font-style:normal;color:var(--orange);text-shadow:0 4px 0 rgba(120,50,0,.3
 /* ===== 物理小道具（Matter.js） ===== */
 .phys{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .prop{position:absolute;left:0;top:0;opacity:0;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;will-change:transform;filter:drop-shadow(0 8px 10px rgba(2,10,35,.4))}
+.snd{position:fixed;right:14px;top:12px;z-index:6;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(11,46,120,.45);color:#fff;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.snd:hover{background:rgba(255,138,43,.5)}.snd:focus-visible{outline:3px solid #fff;outline-offset:2px}
 body{-webkit-user-select:none;user-select:none}
 .gate-field input{-webkit-user-select:text;user-select:text}
 .prop.drag{cursor:grabbing;filter:drop-shadow(0 16px 16px rgba(2,10,35,.45))}
@@ -156,6 +158,7 @@ html{overflow-y:auto}
 </div>
 
 
+<button type="button" class="snd" id="sndBtn" aria-pressed="true">🔊</button>
 <div class="phys" id="phys" aria-hidden="true">
   <img class="prop" data-k="ladder" src="assets/maint/ladder.png" alt="" draggable="false">
   <img class="prop" data-k="gearB" src="assets/maint/gear_blue.png" alt="" draggable="false">
@@ -283,7 +286,8 @@ html{overflow-y:auto}
       if (d.cr) { opt.friction = 0.8; body = Bodies.circle(0, 0, d.cr * s, opt); }
       else { opt.chamfer = { radius: 6 * s }; body = Bodies.rectangle(0, 0, d.hw * s, d.hh * s, opt); }
       el.style.width = w + 'px'; el.style.height = h + 'px';
-      var p = { el: el, body: body, w: w, h: h, drag: null };
+      var p = { el: el, body: body, w: w, h: h, drag: null, k: el.getAttribute('data-k'), snd: 0 };
+      body.__p = p;
       props.push(p); Composite.add(world, body);
       var slot = (i + rnd(0.1, 0.9)) / n;
       place(p, W * (0.1 + 0.8 * slot), reduce ? H - 140 - i * 20 : -80 - i * 120);
@@ -313,6 +317,7 @@ html{overflow-y:auto}
       Composite.add(world, con);
       p.drag = { con: con, id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), moved: 0 };
       el.classList.add('drag'); el.style.zIndex = ++zTop;
+      unlock(); blip(NOTE[p.k] * 2, 0.08, 'square', 0.12, NOTE[p.k] * 3);
     });
     el.addEventListener('pointermove', function (e) {
       var d = p.drag; if (!d || e.pointerId !== d.id) return;
@@ -323,11 +328,52 @@ html{overflow-y:auto}
       var d = p.drag; if (!d || e.pointerId !== d.id) return;
       Composite.remove(world, d.con); p.drag = null; el.classList.remove('drag');
       if (d.moved < 6 && performance.now() - d.t0 < 450) {
-        Body.setVelocity(p.body, { x: rnd(-4, 4), y: -rnd(9, 13) }); Body.setAngularVelocity(p.body, rnd(-0.25, 0.25));
+        blip(300, 0.18, 'sawtooth', 0.12, 900);
+        Body.setVelocity(p.body, { x: rnd(-4, 4), y: -rnd(9, 13) });Body.setAngularVelocity(p.body, rnd(-0.25, 0.25));
       }
     };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   }
+
+  /* ── 電子合成音效（Web Audio，不用音檔）：碰撞、落地、拿起、彈跳 ── */
+  var AC = null, master = null, muted = false, lastAll = 0, burst = 0;
+  try { muted = localStorage.getItem('mg_maint_mute') === '1'; } catch (x) { }
+  var snd = document.getElementById('sndBtn');
+  function paintBtn() { snd.textContent = muted ? '🔇' : '🔊'; snd.setAttribute('aria-pressed', !muted); snd.setAttribute('aria-label', muted ? '開啟音效' : '關閉音效'); }
+  function unlock() {
+    if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); master = AC.createGain(); master.gain.value = 0.55; master.connect(AC.destination); }
+    if (AC.state === 'suspended') AC.resume();
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, unlock, { passive: true }); });
+  snd.addEventListener('click', function () { muted = !muted; try { localStorage.setItem('mg_maint_mute', muted ? '1' : '0'); } catch (x) { } paintBtn(); if (!muted) { unlock(); blip(880, 0.12, 'square', 0.16, 1320); } });
+  paintBtn();
+  function blip(f, dur, type, vol, to, delay) {
+    if (!AC || AC.state !== 'running' || muted) return;
+    var t = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+  }
+  var NOTE = { ladder: 392, gearB: 523.25, bucket: 329.63, cone: 659.25, gearO: 783.99, sign: 440 };   /* 五聲音階，撞起來不刺耳 */
+  function hit(p, speed, floor) {
+    var now = performance.now();
+    if (now - p.snd < 70 || speed < 1.8) return;
+    if (now - lastAll > 120) { lastAll = now; burst = 0; }
+    if (++burst > 4) return;
+    p.snd = now;
+    var v = Math.min(1, speed / 11) * 0.3, f = NOTE[p.k];
+    if (floor) { blip(150, 0.16, 'sine', v * 1.4, 55); blip(f / 2, 0.09, 'square', v * 0.45, f / 3); }
+    else { blip(f, 0.22, 'triangle', v, f * 0.97); blip(f * 2.01, 0.12, 'sine', v * 0.5, f * 2); }
+  }
+  M.Events.on(engine, 'collisionStart', function (ev) {
+    ev.pairs.forEach(function (pr) {
+      var a = pr.bodyA, b = pr.bodyB, pa = a.__p, pb = b.__p;
+      if (!pa && !pb) return;
+      var rel = Math.hypot(a.velocity.x - b.velocity.x, a.velocity.y - b.velocity.y);
+      if (pa && pb) { hit(pa, rel, false); hit(pb, rel, false); }
+      else hit(pa || pb, rel, true);
+    });
+  });
 
   var last = 0;
   function loop(t) {
