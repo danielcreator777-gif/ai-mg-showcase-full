@@ -70,6 +70,12 @@ h1 em{font-style:normal;color:var(--orange);text-shadow:0 4px 0 rgba(120,50,0,.3
   .bar{margin-bottom:6px}.note{font-size:12.5px}
   .brand{font-size:12px;top:10px}.tape{height:20px;bottom:8px}
 }
+/* ===== 物理小道具（Matter.js） ===== */
+.phys{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.prop{position:absolute;left:0;top:0;opacity:0;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;will-change:transform;filter:drop-shadow(0 8px 10px rgba(2,10,35,.4))}
+body{-webkit-user-select:none;user-select:none}
+.gate-field input{-webkit-user-select:text;user-select:text}
+.prop.drag{cursor:grabbing;filter:drop-shadow(0 16px 16px rgba(2,10,35,.45))}
 /* 螢幕很小或內容太多時，頁面本身要能往下捲，不能把東西切掉 */
 html{overflow-y:auto}
 </style>
@@ -85,11 +91,7 @@ html{overflow-y:auto}
       <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F86E8"/><stop offset="1" stop-color="#1450B8"/></linearGradient>
     </defs>
 
-    <!-- 梯子（靠在視窗左邊） -->
-    <image class="ladder" href="assets/maint/ladder.png" x="6" y="118" width="124" height="112"/>
-    <!-- 齒輪 -->
-    <image class="gear" href="assets/maint/gear_blue.png" x="48" y="58" width="78" height="77"/>
-    <image class="gear rev" href="assets/maint/gear_orange.png" x="540" y="56" width="58" height="57"/>
+    <!-- 梯子、齒輪、三角錐、油漆桶、告示牌：改成會掉下來的物理小道具（見頁尾 #phys） -->
 
     <!-- 瀏覽器視窗（網站本體） -->
     <g class="win">
@@ -110,11 +112,6 @@ html{overflow-y:auto}
 
     <!-- 油漆滾筒：沿著最上面那條來回 -->
     <g class="roller"><image class="tilt" href="assets/maint/roller.png" x="136" y="100" width="54" height="69"/></g>
-
-    <!-- 地上的小道具 -->
-    <image class="cone" href="assets/maint/cone.png" x="52" y="290" width="60" height="66"/>
-    <image class="bucket" href="assets/maint/bucket.png" x="124" y="290" width="62" height="68"/>
-    <image class="sign" href="assets/maint/sign.png" x="200" y="296" width="68" height="59"/>
 
     <!-- 小工人：兩個姿勢交替 -->
     <g class="worker">
@@ -139,7 +136,7 @@ html{overflow-y:auto}
     <span>正在把影片排整齊…</span>
   </div>
   <div class="bar" role="progressbar" aria-label="裝潢進度（持續進行中）"><i></i></div>
-  <p class="note">感謝你的耐心等候，回來之後會更好用。</p>
+  <p class="note">感謝你的耐心等候，回來之後會更好用。<br>小道具可以拖曳、丟擲、點一下讓它跳起來。</p>
   <button type="button" class="gate-btn" id="gateBtn" aria-haspopup="dialog">🚧 先從施工大門進入</button>
 </main>
 <div class="tape" aria-hidden="true"></div>
@@ -159,7 +156,17 @@ html{overflow-y:auto}
 </div>
 
 
+<div class="phys" id="phys" aria-hidden="true">
+  <img class="prop" data-k="ladder" src="assets/maint/ladder.png" alt="" draggable="false">
+  <img class="prop" data-k="gearB" src="assets/maint/gear_blue.png" alt="" draggable="false">
+  <img class="prop" data-k="bucket" src="assets/maint/bucket.png" alt="" draggable="false">
+  <img class="prop" data-k="cone" src="assets/maint/cone.png" alt="" draggable="false">
+  <img class="prop" data-k="gearO" src="assets/maint/gear_orange.png" alt="" draggable="false">
+  <img class="prop" data-k="sign" src="assets/maint/sign.png" alt="" draggable="false">
+</div>
+
 <script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/matter-0.19.0.min.js"></script>
 <script>
 (function () {
   if (!window.gsap) return;
@@ -180,7 +187,6 @@ html{overflow-y:auto}
     .from('.scene', { scale: 0.85, opacity: 0, transformOrigin: C, duration: 0.9, ease: 'back.out(1.6)' }, 0.1)
     .from('.win', { y: 24, opacity: 0, duration: 0.7 }, 0.3)
     .from('.worker', { x: 90, opacity: 0, duration: 0.8, ease: 'back.out(1.5)' }, 0.6)
-    .from('.cone, .bucket, .sign, .ladder', { y: 40, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'back.out(1.8)' }, 0.7)
     .from('.t-ch', { y: 70, opacity: 0, rotation: () => gsap.utils.random(-28, 28), duration: 0.7, stagger: 0.12, ease: 'back.out(2.2)' }, 0.8)
     .from('.lead, .status, .bar, .note', { y: 24, opacity: 0, duration: 0.6, stagger: 0.1 }, 1.4);
 
@@ -194,22 +200,12 @@ html{overflow-y:auto}
   [['.p2', 0], ['.p3', 1.2], ['.p4', 2.4]].forEach(([s, t]) => fill.to(s, { scaleX: 1, duration: 1.5, ease: 'power2.out' }, t));
   fill.to('.p2, .p3, .p4', { opacity: 0, duration: 0.6 }, 6.6).set('.p2, .p3, .p4', { scaleX: 0, opacity: 1 });
 
-  /* ── 齒輪 ── */
-  gsap.to('.gear:not(.rev)', { rotation: 360, transformOrigin: C, duration: 9, ease: 'none', repeat: -1 });
-  gsap.to('.gear.rev', { rotation: -360, transformOrigin: C, duration: 7, ease: 'none', repeat: -1 });
-
   /* ── 小工人：兩個姿勢交替＋上下輕晃＋呼吸 ── */
   const pose = gsap.timeline({ repeat: -1, delay: 1.2 });
   pose.to('.p-a', { opacity: 0, duration: 0.3 }, 2.2).to('.p-b', { opacity: 1, duration: 0.3 }, 2.2)
       .to('.p-b', { opacity: 0, duration: 0.3 }, 4.7).to('.p-a', { opacity: 1, duration: 0.3 }, 4.7).to({}, { duration: 0.3 });
   gsap.to('.worker', { y: -8, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
   gsap.to('.worker image', { scaleY: 1.025, scaleX: 0.99, transformOrigin: B, duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-
-  /* ── 道具 ── */
-  gsap.fromTo('.cone', { rotation: -3 }, { rotation: 3, transformOrigin: B, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  gsap.fromTo('.bucket', { y: 0 }, { y: -5, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.4 });
-  gsap.fromTo('.sign', { rotation: -2.2 }, { rotation: 2.2, transformOrigin: B, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  gsap.fromTo('.ladder', { rotation: -1.6 }, { rotation: 1.6, transformOrigin: B, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
   /* ── 閃光 ── */
   $$('.spark').forEach((s, i) => gsap.timeline({ repeat: -1, delay: 0.6 + i * 0.7 })
@@ -227,6 +223,133 @@ html{overflow-y:auto}
   /* ── 狀態文字輪播（每 3 秒換一句） ── */
   const msgs = $$('.status span'), st = gsap.timeline({ repeat: -1, delay: 1.6 });
   msgs.forEach((m, i) => st.to(m, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, i * 3).to(m, { opacity: 0, y: -10, duration: 0.4, ease: 'power2.in' }, i * 3 + 2.6));
+})();
+</script>
+
+<script>
+/* 物理小道具：Matter.js 負責碰撞，位置每格同步到 <img>。可拖曳、丟擲、點一下跳起來。 */
+(function () {
+  var M = window.Matter, layer = document.getElementById('phys');
+  if (!M || !layer) return;
+  var Engine = M.Engine, Bodies = M.Bodies, Body = M.Body, Composite = M.Composite, Constraint = M.Constraint;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var engine = Engine.create(); engine.gravity.y = 1.15;
+  var world = engine.world;
+  /* w,h：圖的大小；hw,hh：碰撞盒；cr：圓形半徑（齒輪會滾動） */
+  var DEFS = {
+    ladder: { w: 124, h: 112, hw: 108, hh: 96 },
+    gearB:  { w: 78,  h: 77,  cr: 34 },
+    bucket: { w: 62,  h: 68,  hw: 50, hh: 60 },
+    cone:   { w: 60,  h: 66,  hw: 42, hh: 60 },
+    gearO:  { w: 58,  h: 57,  cr: 25 },
+    sign:   { w: 68,  h: 59,  hw: 58, hh: 50 }
+  };
+  var W = innerWidth, H = innerHeight, props = [], statics = [], zTop = 5;
+  var scene = document.querySelector('.scene'), tape = document.querySelector('.tape'), h1 = document.querySelector('h1'), gbtn = document.getElementById('gateBtn');
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+
+  function box(l, t, r, b) {
+    if (r - l < 4 || b - t < 4) return null;
+    return Bodies.rectangle((l + r) / 2, (t + b) / 2, r - l, b - t, { isStatic: true, friction: 0.6, restitution: 0.25 });
+  }
+  /* 地板、牆、還有頁面上的東西（瀏覽器視窗、標題、按鈕）都是不會動的碰撞體 */
+  function buildStatics() {
+    statics.forEach(function (b) { Composite.remove(world, b); }); statics = [];
+    W = innerWidth; H = innerHeight;
+    var T = 1000, floorY = tape.getBoundingClientRect().top + 10;
+    statics.push(Bodies.rectangle(W / 2, floorY + T / 2, W + 2 * T, T, { isStatic: true, friction: 0.7, restitution: 0.2 }));
+    statics.push(Bodies.rectangle(-T / 2, H / 2 - 2500, T, 6000, { isStatic: true }));
+    statics.push(Bodies.rectangle(W + T / 2, H / 2 - 2500, T, 6000, { isStatic: true }));
+    var r = scene.getBoundingClientRect(), k = r.width / 640;
+    statics.push(box(r.left + 138 * k, r.top + 70 * k, r.left + 502 * k, r.top + 312 * k));
+    var chs = h1.querySelectorAll('.t-ch'), hr = h1.getBoundingClientRect();
+    if (chs.length) statics.push(box(chs[0].getBoundingClientRect().left + 4, hr.top + 8, chs[chs.length - 1].getBoundingClientRect().right - 4, hr.bottom - 8));
+    var br = gbtn.getBoundingClientRect();
+    statics.push(box(br.left, br.top, br.right, br.bottom));
+    statics = statics.filter(Boolean);
+    Composite.add(world, statics);
+  }
+
+  function place(p, x, y) {
+    Body.setPosition(p.body, { x: x, y: y }); Body.setVelocity(p.body, { x: rnd(-2, 2), y: 0 });
+    Body.setAngle(p.body, rnd(-0.6, 0.6)); Body.setAngularVelocity(p.body, rnd(-0.12, 0.12));
+  }
+  function build() {
+    var s = Math.max(0.8, Math.min(1.1, parseFloat(getComputedStyle(scene).width) / 640)), els = layer.querySelectorAll('.prop'), n = els.length;
+    buildStatics();
+    els.forEach(function (el, i) {
+      var d = DEFS[el.getAttribute('data-k')], w = d.w * s, h = d.h * s, opt = { restitution: 0.35, friction: 0.5, frictionAir: 0.008, density: 0.002 };
+      var body;
+      if (d.cr) { opt.friction = 0.8; body = Bodies.circle(0, 0, d.cr * s, opt); }
+      else { opt.chamfer = { radius: 6 * s }; body = Bodies.rectangle(0, 0, d.hw * s, d.hh * s, opt); }
+      el.style.width = w + 'px'; el.style.height = h + 'px';
+      var p = { el: el, body: body, w: w, h: h, drag: null };
+      props.push(p); Composite.add(world, body);
+      var slot = (i + rnd(0.1, 0.9)) / n;
+      place(p, W * (0.1 + 0.8 * slot), reduce ? H - 140 - i * 20 : -80 - i * 120);
+      el.style.opacity = 1;
+      wire(p);
+    });
+    if (reduce) for (var i = 0; i < 360; i++) Engine.update(engine, 16.67);
+    draw();
+  }
+
+  function draw() {
+    props.forEach(function (p) {
+      var b = p.body;
+      p.el.style.transform = 'translate(' + (b.position.x - p.w / 2).toFixed(1) + 'px,' + (b.position.y - p.h / 2).toFixed(1) + 'px) rotate(' + b.angle.toFixed(3) + 'rad)';
+    });
+  }
+
+  /* 拖曳：用彈簧拉著物體走，放手就自然丟出去；幾乎沒移動就當作「點一下」，讓它跳起來 */
+  function wire(p) {
+    var el = p.el;
+    el.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      if (p.drag) return;
+      try { el.setPointerCapture(e.pointerId); } catch (x) { }
+      var b = p.body, dx = e.clientX - b.position.x, dy = e.clientY - b.position.y, c = Math.cos(b.angle), s = Math.sin(b.angle);
+      var con = Constraint.create({ pointA: { x: e.clientX, y: e.clientY }, bodyB: b, pointB: { x: dx * c + dy * s, y: -dx * s + dy * c }, stiffness: 0.2, damping: 0.15, length: 0 });
+      Composite.add(world, con);
+      p.drag = { con: con, id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), moved: 0 };
+      el.classList.add('drag'); el.style.zIndex = ++zTop;
+    });
+    el.addEventListener('pointermove', function (e) {
+      var d = p.drag; if (!d || e.pointerId !== d.id) return;
+      d.con.pointA.x = Math.max(0, Math.min(W, e.clientX)); d.con.pointA.y = Math.max(0, Math.min(H, e.clientY));
+      d.moved = Math.max(d.moved, Math.hypot(e.clientX - d.x0, e.clientY - d.y0));
+    });
+    var end = function (e) {
+      var d = p.drag; if (!d || e.pointerId !== d.id) return;
+      Composite.remove(world, d.con); p.drag = null; el.classList.remove('drag');
+      if (d.moved < 6 && performance.now() - d.t0 < 450) {
+        Body.setVelocity(p.body, { x: rnd(-4, 4), y: -rnd(9, 13) }); Body.setAngularVelocity(p.body, rnd(-0.25, 0.25));
+      }
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  }
+
+  var last = 0;
+  function loop(t) {
+    var dt = last ? Math.min(t - last, 32) : 16.67; last = t;
+    Engine.update(engine, dt);
+    props.forEach(function (p) {   /* 萬一飛出畫面就從上面掉回來 */
+      var b = p.body;
+      if (b.position.y > H + 400 || b.position.x < -200 || b.position.x > W + 200) place(p, rnd(W * 0.15, W * 0.85), -80);
+    });
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  var raf = 0;
+  function refresh() { cancelAnimationFrame(raf); raf = requestAnimationFrame(buildStatics); }
+  addEventListener('resize', refresh); addEventListener('scroll', refresh, { passive: true }); addEventListener('orientationchange', refresh);
+  document.addEventListener('visibilitychange', function () { last = 0; });
+
+  function start() { build(); requestAnimationFrame(loop); }
+  /* 等標題與場景入場動畫結束（約 2 秒）再讓東西掉下來，碰撞盒才量得準 */
+  var go = function () { setTimeout(start, reduce ? 0 : 2100); };
+  if (document.readyState === 'complete') go(); else addEventListener('load', go);
 })();
 </script>
 

@@ -11,7 +11,7 @@ const MAINTENANCE = true;   // ← tools/maintenance.mjs 會改這一行
 const GATE_SHA256 = 'c3942c3463562d023d449d2142dafcb6525b403004bccb0de74125a45ff0391d';
 const COOKIE = 'mg_gate';
 const MAX_AGE = 60 * 60 * 24 * 7;   // 通行證 7 天
-const ALWAYS = ['/maintenance.html', '/assets/maint/', '/assets/fonts/', '/js/vendor/gsap.min.js', '/robots.txt', '/favicon.ico'];
+const ALWAYS = ['/maintenance.html', '/assets/maint/', '/assets/fonts/', '/js/vendor/gsap.min.js', '/js/vendor/matter-0.19.0.min.js','/robots.txt', '/favicon.ico'];
 
 async function sha256(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
