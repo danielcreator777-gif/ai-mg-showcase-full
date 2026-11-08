@@ -138,7 +138,7 @@ html{overflow-y:auto}
     <span>正在把影片排整齊…</span>
   </div>
   <div class="bar" role="progressbar" aria-label="裝潢進度（持續進行中）"><i></i></div>
-  <p class="note">感謝你的耐心等候，回來之後會更好用。<br>小道具可以拖曳、丟擲、點一下讓它跳起來。</p>
+  <p class="note">感謝你的耐心等候，回來之後會更好用。<br>小道具可以拖曳、丟擲、點一下讓它跳起來。<br>點一下畫面就會開啟電子音效 🔊</p>
   <button type="button" class="gate-btn" id="gateBtn" aria-haspopup="dialog">🚧 先從施工大門進入</button>
 </main>
 <div class="tape" aria-hidden="true"></div>
@@ -343,7 +343,12 @@ html{overflow-y:auto}
   function unlock() {
     if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); master = AC.createGain(); master.gain.value = 0.55; master.connect(AC.destination); }
     if (AC.state === 'suspended') AC.resume();
+    if (!kicked) {   /* 瀏覽器要有第一次點擊才能出聲：第一次點擊時讓大家跳一下，馬上聽得到 */
+      kicked = true;
+      setTimeout(function () { props.forEach(function (p, i) { if (p.drag) return; Body.setVelocity(p.body, { x: rnd(-5, 5), y: -rnd(10, 14) }); Body.setAngularVelocity(p.body, rnd(-0.2, 0.2)); }); }, 80);
+    }
   }
+  var kicked = false;
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, unlock, { passive: true }); });
   snd.addEventListener('click', function () { muted = !muted; try { localStorage.setItem('mg_maint_mute', muted ? '1' : '0'); } catch (x) { } paintBtn(); if (!muted) { unlock(); blip(880, 0.12, 'square', 0.16, 1320); } });
   paintBtn();
