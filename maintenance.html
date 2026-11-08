@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網站裝潢中 · 馬上回來</title>
+<style>
+@font-face{font-family:'LINE Seed TW';src:url(assets/fonts/Rg.otf);font-weight:400;font-display:swap}
+@font-face{font-family:'LINE Seed TW';src:url(assets/fonts/Bd.otf);font-weight:700;font-display:swap}
+@font-face{font-family:'LINE Seed TW';src:url(assets/fonts/Xb.otf);font-weight:800;font-display:swap}
+:root{--navy:#0B2E78;--blue:#1450B8;--sky:#2F86E8;--orange:#FF8A2B;--orange2:#FFB066;--ink:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);font-family:'LINE Seed TW','Microsoft JhengHei',sans-serif;background:radial-gradient(900px 500px at 85% 0%,rgba(255,138,43,.28),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--blue) 52%,var(--sky) 100%);overflow-x:hidden;padding:56px 18px 78px;position:relative}
+.brand{position:absolute;left:22px;top:18px;font-weight:800;letter-spacing:.06em;font-size:15px;opacity:.9}
+.brand b{color:var(--orange)}
+.dots i{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.dots i:nth-child(1){width:90px;height:90px;left:6%;top:18%}
+.dots i:nth-child(2){width:46px;height:46px;right:9%;top:30%;background:rgba(255,138,43,.35)}
+.dots i:nth-child(3){width:130px;height:130px;right:14%;bottom:16%}
+.dots i:nth-child(4){width:34px;height:34px;left:14%;bottom:24%;background:rgba(255,138,43,.4)}
+main{position:relative;z-index:2;width:100%;max-width:760px;text-align:center}
+.scene{width:100%;max-width:640px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 24px 40px rgba(2,10,35,.4));overflow:visible}
+h1{margin:6px 0 6px;font-size:clamp(34px,7vw,60px);font-weight:800;letter-spacing:.08em;line-height:1.15}
+h1 .t-ch{display:inline-block;will-change:transform}
+h1 em{font-style:normal;color:var(--orange);text-shadow:0 4px 0 rgba(120,50,0,.35)}
+.lead{margin:0 0 14px;font-size:clamp(16px,2.6vw,21px);opacity:.95}
+.status{position:relative;width:100%;height:34px;margin:0 auto 14px;font-weight:700;font-size:clamp(15px,2.2vw,18px)}
+.status span{position:absolute;left:0;right:0;opacity:0}
+.status span::before{content:'🔧 '}
+.bar{width:min(420px,80%);height:12px;margin:0 auto 10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--orange2))}
+.note{margin:0;font-size:14px;opacity:.8}
+.tape{position:fixed;left:-5%;right:-5%;bottom:14px;height:30px;transform:rotate(-1.4deg);background:repeating-linear-gradient(-45deg,var(--orange) 0 22px,var(--navy) 22px 44px);background-size:62px 100%;box-shadow:0 6px 18px rgba(2,10,35,.4);z-index:3}
+
+/* ===== 施工大門（通關碼） ===== */
+.gate-btn{margin:16px auto 0;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--orange);background:rgba(255,138,43,.16);color:#fff;font:inherit;font-weight:800;font-size:16px;letter-spacing:.06em;padding:11px 22px;border-radius:99px;cursor:pointer;box-shadow:0 8px 22px rgba(2,10,35,.35)}
+.gate-btn:hover{background:rgba(255,138,43,.3)}
+.gate-btn:focus-visible,.gate-go:focus-visible,.gate-x:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gate{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,15,45,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gate.on{display:flex}
+.gate-card{position:relative;width:min(380px,100%);background:linear-gradient(180deg,#fff,#EEF3FB);color:#0B1E4A;border-radius:22px;padding:26px 24px 22px;text-align:center;box-shadow:0 30px 70px rgba(2,10,35,.6);overflow:hidden}
+.gate-card::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(-45deg,var(--orange) 0 14px,var(--navy) 14px 28px)}
+.gate-x{position:absolute;right:10px;top:18px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(11,46,120,.08);color:#0B2E78;font-size:18px;cursor:pointer}
+.gate-card h2{margin:12px 0 4px;font-size:24px;font-weight:800;letter-spacing:.06em}
+.gate-card h2 em{font-style:normal;color:var(--orange)}
+.gate-card p{margin:0 0 14px;font-size:14.5px;color:#4a5878}
+.gate-field{position:relative}
+.gate-field input{width:100%;height:52px;border-radius:12px;border:2px solid #C9D6EE;background:#fff;color:#0B1E4A;font:inherit;font-size:18px;letter-spacing:.08em;padding:0 56px 0 16px;outline:none}
+.gate-field input:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(47,134,232,.2)}
+.gate-field.bad input{border-color:#D93636}
+.gate-eye{position:absolute;right:6px;top:6px;height:40px;border:0;border-radius:10px;background:transparent;color:#4a5878;font:inherit;font-size:13px;font-weight:700;padding:0 10px;cursor:pointer}
+.gate-msg{min-height:22px;margin:8px 0 6px;font-size:14px;color:#C0312C;text-align:left}
+.gate-msg.info{color:#4a5878}
+.gate-go{width:100%;height:52px;border:0;border-radius:12px;background:linear-gradient(180deg,#FFA352,#FF7A1C);color:#fff;font:inherit;font-size:18px;font-weight:800;letter-spacing:.1em;cursor:pointer;box-shadow:0 8px 18px rgba(255,122,28,.4)}
+.gate-go[disabled]{filter:saturate(.6);cursor:progress}
+.gate-doors{position:absolute;inset:0;display:none;z-index:3}
+.gate-doors i{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(-45deg,var(--orange) 0 22px,var(--navy) 22px 44px)}
+.gate-doors i:first-child{left:0}.gate-doors i:last-child{right:0}
+@media (max-width:520px){.brand{font-size:13px;left:14px;top:14px}.tape{height:24px;bottom:10px}body{padding:50px 14px 70px}.scene{max-width:92vw}}
+/* 手機橫放（高度很矮）：左圖右字，一個畫面放得下；放不下時仍可往下捲 */
+@media (orientation:landscape) and (max-height:520px){
+  body{padding:46px 18px 58px;justify-content:flex-start}
+  main{max-width:900px;display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:22px;align-items:center;text-align:center}
+  .scene{grid-row:1/8;max-width:none;width:100%}
+  h1{font-size:clamp(26px,6vh,40px);margin:0 0 4px}
+  .lead{font-size:clamp(14px,3.6vh,17px);margin:0 0 8px}
+  .status{width:100%;height:26px;margin:0 0 8px;font-size:14px}
+  .bar{margin-bottom:6px}.note{font-size:12.5px}
+  .brand{font-size:12px;top:10px}.tape{height:20px;bottom:8px}
+}
+/* 螢幕很小或內容太多時，頁面本身要能往下捲，不能把東西切掉 */
+html{overflow-y:auto}
+</style>
+</head>
+<body>
+<div class="brand">Daniel_7390 AI 動態設計<b>分享</b></div>
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<main>
+  <svg class="scene" viewBox="0 0 640 400" role="img" aria-label="一位戴橘色安全帽的小工人，正在把網站的畫面一塊一塊粉刷上色">
+    <defs>
+      <clipPath id="win"><rect x="150" y="112" width="340" height="186" rx="6"/></clipPath>
+      <linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB066"/><stop offset="1" stop-color="#FF8A2B"/></linearGradient>
+      <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F86E8"/><stop offset="1" stop-color="#1450B8"/></linearGradient>
+    </defs>
+
+    <!-- 梯子（靠在視窗左邊） -->
+    <image class="ladder" href="assets/maint/ladder.png" x="6" y="118" width="124" height="112"/>
+    <!-- 齒輪 -->
+    <image class="gear" href="assets/maint/gear_blue.png" x="48" y="58" width="78" height="77"/>
+    <image class="gear rev" href="assets/maint/gear_orange.png" x="540" y="56" width="58" height="57"/>
+
+    <!-- 瀏覽器視窗（網站本體） -->
+    <g class="win">
+      <rect x="134" y="66" width="372" height="246" rx="20" fill="#0E2A66" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+      <rect x="134" y="66" width="372" height="34" rx="20" fill="#16408F"/>
+      <rect x="134" y="84" width="372" height="16" fill="#16408F"/>
+      <circle cx="156" cy="83" r="5" fill="#FF8A2B"/><circle cx="174" cy="83" r="5" fill="#FFD7A8"/><circle cx="192" cy="83" r="5" fill="#6FB1FF"/>
+      <rect x="300" y="76" width="170" height="14" rx="7" fill="rgba(255,255,255,.16)"/>
+      <g clip-path="url(#win)">
+        <g fill="rgba(255,255,255,.13)"><rect x="150" y="114" width="340" height="34" rx="8"/><rect x="150" y="158" width="164" height="62" rx="10"/><rect x="326" y="158" width="164" height="62" rx="10"/><rect x="150" y="230" width="340" height="26" rx="8"/><rect x="150" y="264" width="200" height="26" rx="8"/></g>
+        <rect class="paint p1" x="150" y="114" width="340" height="34" rx="8" fill="url(#og)"/>
+        <rect class="paint p2" x="150" y="158" width="164" height="62" rx="10" fill="url(#bg2)"/>
+        <rect class="paint p3" x="326" y="158" width="164" height="62" rx="10" fill="url(#og)" opacity=".9"/>
+        <rect class="paint p4" x="150" y="230" width="340" height="26" rx="8" fill="#6FB1FF"/>
+        <rect class="paint p2" x="150" y="264" width="200" height="26" rx="8" fill="#FFB066"/>
+      </g>
+    </g>
+
+    <!-- 油漆滾筒：沿著最上面那條來回 -->
+    <g class="roller"><image class="tilt" href="assets/maint/roller.png" x="136" y="100" width="54" height="69"/></g>
+
+    <!-- 地上的小道具 -->
+    <image class="cone" href="assets/maint/cone.png" x="52" y="290" width="60" height="66"/>
+    <image class="bucket" href="assets/maint/bucket.png" x="124" y="290" width="62" height="68"/>
+    <image class="sign" href="assets/maint/sign.png" x="200" y="296" width="68" height="59"/>
+
+    <!-- 小工人：兩個姿勢交替 -->
+    <g class="worker">
+      <image class="pose p-a" href="assets/maint/worker_roller.png" x="478" y="220" width="130" height="143"/>
+      <image class="pose p-b" href="assets/maint/worker_wave.png" x="480" y="220" width="126" height="144"/>
+    </g>
+
+    <!-- 閃光 -->
+    <g fill="#FFD7A8">
+      <path class="spark" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" transform="translate(120,56)"/>
+      <path class="spark" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" transform="translate(516,196)"/>
+      <path class="spark" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" transform="translate(320,44)"/>
+    </g>
+  </svg>
+
+  <h1 aria-label="網站裝潢中"><span class="t-ch">網</span><span class="t-ch">站</span><em><span class="t-ch">裝</span><span class="t-ch">潢</span><span class="t-ch">中</span></em></h1>
+  <p class="lead">我們正在重新粉刷，很快就回來！</p>
+  <div class="status" aria-live="polite">
+    <span>AI 小工正在搬運動畫…</span>
+    <span>正在幫字卡上色…</span>
+    <span>正在檢查經文有沒有錯字…</span>
+    <span>正在把影片排整齊…</span>
+  </div>
+  <div class="bar" role="progressbar" aria-label="裝潢進度（持續進行中）"><i></i></div>
+  <p class="note">感謝你的耐心等候，回來之後會更好用。</p>
+  <button type="button" class="gate-btn" id="gateBtn" aria-haspopup="dialog">🚧 先從施工大門進入</button>
+</main>
+<div class="tape" aria-hidden="true"></div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <form class="gate-card" id="gateForm" autocomplete="off" novalidate>
+    <button type="button" class="gate-x" id="gateX" aria-label="關閉">✕</button>
+    <h2 id="gateTitle">施工<em>大門</em></h2>
+    <p>施工人員請輸入通關碼，通過後就能先進入網站。</p>
+    <div class="gate-field" id="gateField">
+      <input id="gateCode" name="code" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="通關碼" aria-describedby="gateMsg">
+      <button type="button" class="gate-eye" id="gateEye" aria-pressed="false">顯示</button>
+    </div>
+    <p class="gate-msg" id="gateMsg" role="alert" aria-live="polite"></p>
+    <button type="submit" class="gate-go" id="gateGo">進入施工現場</button>
+    <div class="gate-doors" id="gateDoors" aria-hidden="true"><i></i><i></i></div>
+  </form>
+</div>
+
+
+<script src="js/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  if (!window.gsap) return;
+  const $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = '50% 50%', B = '50% 100%';
+
+  /* 起始狀態 */
+  gsap.set('.paint', { transformOrigin: '0% 50%', scaleX: 0 });
+  gsap.set('.p-b', { opacity: 0 });
+  gsap.set('.status span', { opacity: 0, y: 10 });
+  gsap.set('.spark', { transformOrigin: C, scale: 0, opacity: 0 });
+  if (reduce) { gsap.set('.paint', { scaleX: 1 }); gsap.set('.status span:first-child', { opacity: 1, y: 0 }); return; }
+
+  /* ── 入場 ── */
+  const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  intro.from('.brand', { y: -20, opacity: 0, duration: 0.6 })
+    .from('.scene', { scale: 0.85, opacity: 0, transformOrigin: C, duration: 0.9, ease: 'back.out(1.6)' }, 0.1)
+    .from('.win', { y: 24, opacity: 0, duration: 0.7 }, 0.3)
+    .from('.worker', { x: 90, opacity: 0, duration: 0.8, ease: 'back.out(1.5)' }, 0.6)
+    .from('.cone, .bucket, .sign, .ladder', { y: 40, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'back.out(1.8)' }, 0.7)
+    .from('.t-ch', { y: 70, opacity: 0, rotation: () => gsap.utils.random(-28, 28), duration: 0.7, stagger: 0.12, ease: 'back.out(2.2)' }, 0.8)
+    .from('.lead, .status, .bar, .note', { y: 24, opacity: 0, duration: 0.6, stagger: 0.1 }, 1.4);
+
+  /* ── 粉刷：滾筒來回，最上面那條跟著被刷（yoyo） ── */
+  const sweep = gsap.timeline({ repeat: -1, yoyo: true, delay: 0.8 });
+  sweep.fromTo('.p1', { scaleX: 0.02 }, { scaleX: 1, duration: 3.6, ease: 'power1.inOut' }, 0)
+       .fromTo('.roller', { x: 0 }, { x: 330, duration: 3.6, ease: 'power1.inOut' }, 0);
+  gsap.fromTo('.tilt', { rotation: -14 }, { rotation: 10, transformOrigin: '20% 50%', duration: 0.65, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  /* 其他色塊依序上色，再一起淡出重來 */
+  const fill = gsap.timeline({ repeat: -1, delay: 1.2 });
+  [['.p2', 0], ['.p3', 1.2], ['.p4', 2.4]].forEach(([s, t]) => fill.to(s, { scaleX: 1, duration: 1.5, ease: 'power2.out' }, t));
+  fill.to('.p2, .p3, .p4', { opacity: 0, duration: 0.6 }, 6.6).set('.p2, .p3, .p4', { scaleX: 0, opacity: 1 });
+
+  /* ── 齒輪 ── */
+  gsap.to('.gear:not(.rev)', { rotation: 360, transformOrigin: C, duration: 9, ease: 'none', repeat: -1 });
+  gsap.to('.gear.rev', { rotation: -360, transformOrigin: C, duration: 7, ease: 'none', repeat: -1 });
+
+  /* ── 小工人：兩個姿勢交替＋上下輕晃＋呼吸 ── */
+  const pose = gsap.timeline({ repeat: -1, delay: 1.2 });
+  pose.to('.p-a', { opacity: 0, duration: 0.3 }, 2.2).to('.p-b', { opacity: 1, duration: 0.3 }, 2.2)
+      .to('.p-b', { opacity: 0, duration: 0.3 }, 4.7).to('.p-a', { opacity: 1, duration: 0.3 }, 4.7).to({}, { duration: 0.3 });
+  gsap.to('.worker', { y: -8, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
+  gsap.to('.worker image', { scaleY: 1.025, scaleX: 0.99, transformOrigin: B, duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+
+  /* ── 道具 ── */
+  gsap.fromTo('.cone', { rotation: -3 }, { rotation: 3, transformOrigin: B, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  gsap.fromTo('.bucket', { y: 0 }, { y: -5, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.4 });
+  gsap.fromTo('.sign', { rotation: -2.2 }, { rotation: 2.2, transformOrigin: B, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  gsap.fromTo('.ladder', { rotation: -1.6 }, { rotation: 1.6, transformOrigin: B, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+
+  /* ── 閃光 ── */
+  $$('.spark').forEach((s, i) => gsap.timeline({ repeat: -1, delay: 0.6 + i * 0.7 })
+    .fromTo(s, { scale: 0.2, rotation: 0, opacity: 0 }, { scale: 1, rotation: 45, opacity: 1, duration: 0.9, ease: 'sine.inOut' })
+    .to(s, { scale: 0.2, rotation: 90, opacity: 0, duration: 0.9, ease: 'sine.inOut' }));
+
+  /* ── 背景圓點、膠帶、進度條 ── */
+  gsap.to('.dots i', { y: -22, duration: 4.5, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: { each: 0.9, from: 'random' } });
+  gsap.fromTo('.tape', { backgroundPositionX: '0px' }, { backgroundPositionX: '62px', duration: 1.6, ease: 'none', repeat: -1 });
+  gsap.fromTo('.bar i', { xPercent: -110 }, { xPercent: 290, duration: 1.8, ease: 'power1.inOut', repeat: -1 });
+
+  /* ── 標題：入場後一個字一個字輕輕跳動 ── */
+  gsap.to('.t-ch', { y: -8, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.12, delay: 2.4 });
+
+  /* ── 狀態文字輪播（每 3 秒換一句） ── */
+  const msgs = $$('.status span'), st = gsap.timeline({ repeat: -1, delay: 1.6 });
+  msgs.forEach((m, i) => st.to(m, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, i * 3).to(m, { opacity: 0, y: -10, duration: 0.4, ease: 'power2.in' }, i * 3 + 2.6));
+})();
+</script>
+
+<script>
+(function () {
+  var btn = document.getElementById('gateBtn'), gate = document.getElementById('gate'), form = document.getElementById('gateForm'),
+      code = document.getElementById('gateCode'), msg = document.getElementById('gateMsg'), field = document.getElementById('gateField'),
+      go = document.getElementById('gateGo'), eye = document.getElementById('gateEye'), doors = document.getElementById('gateDoors'),
+      card = form, g = window.gsap;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function safeNext() {
+    var n = new URLSearchParams(location.search).get('next') || '/';
+    return (n.charAt(0) === '/' && n.charAt(1) !== '/' && n.indexOf('/maintenance.html') !== 0 && n.indexOf('/__') !== 0) ? n : '/';
+  }
+  function say(t, cls) { msg.textContent = t || ''; msg.className = 'gate-msg' + (cls ? ' ' + cls : ''); }
+  function open() {
+    gate.hidden = false; gate.classList.add('on'); say('');
+    if (g && !reduce) { g.fromTo(gate, { opacity: 0 }, { opacity: 1, duration: 0.25 }); g.fromTo(card, { y: 30, scale: 0.88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)' }); }
+    setTimeout(function () { code.focus(); }, 60);
+  }
+  function close() {
+    var done = function () { gate.classList.remove('on'); gate.hidden = true; btn.focus(); };
+    if (g && !reduce) g.to(gate, { opacity: 0, duration: 0.2, onComplete: done }); else done();
+  }
+  function shake() { field.classList.add('bad'); if (g && !reduce) g.fromTo(card, { x: -10 }, { x: 0, duration: 0.5, ease: 'elastic.out(1,.3)' }); }
+  btn.addEventListener('click', open);
+  document.getElementById('gateX').addEventListener('click', close);
+  gate.addEventListener('click', function (e) { if (e.target === gate) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gate.classList.contains('on')) close(); });
+  eye.addEventListener('click', function () { var show = code.type === 'password'; code.type = show ? 'text' : 'password'; eye.textContent = show ? '隱藏' : '顯示'; eye.setAttribute('aria-pressed', show); code.focus(); });
+  code.addEventListener('input', function () { field.classList.remove('bad'); if (msg.className === 'gate-msg') say(''); });
+  function caps(e) { if (e.getModifierState && e.getModifierState('CapsLock')) say('大寫鎖定已開啟（通關碼大小寫要完全相符）', 'info'); else if (msg.className.indexOf('info') > -1) say(''); }
+  code.addEventListener('keyup', caps); code.addEventListener('keydown', caps);
+  function enter() {
+    var next = safeNext();
+    if (g && !reduce && doors) {
+      doors.style.display = 'block';
+      g.fromTo(doors.children, { xPercent: function (i) { return i ? 100 : -100; } }, { xPercent: 0, duration: 0.45, ease: 'power2.out', stagger: 0 });
+      g.to(doors.children, { xPercent: function (i) { return i ? 100 : -100; }, duration: 0.5, delay: 0.55, ease: 'power2.in', onComplete: function () { location.href = next; } });
+      say('大門開啟中…', 'info');
+    } else location.href = next;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = code.value.trim();
+    if (!v) { say('請輸入通關碼。'); shake(); code.focus(); return; }
+    go.disabled = true; go.textContent = '驗證中…'; say('');
+    fetch('/__gate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: v }), credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) {
+        if (r.ok) return r.json().then(function (j) { if (j && j.ok) enter(); else throw 0; });
+        if (r.status === 401) { say('通關碼不正確（大小寫要完全相符），請再試一次。'); shake(); code.select(); return; }
+        say('目前這個環境沒有施工大門（本機預覽時是正常的，上線後才有效）。', 'info');
+      })
+      .catch(function () { say('連線失敗，請稍後再試。'); })
+      .then(function () { go.disabled = false; go.textContent = '進入施工現場'; });
+  });
+  window.addEventListener('pageshow', function () { go.disabled = false; go.textContent = '進入施工現場'; });
+})();
+</script>
+</body>
+</html>
