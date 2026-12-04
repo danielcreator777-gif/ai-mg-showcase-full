@@ -8,7 +8,7 @@
 export const config = { matcher: '/:path*' };
 
 const MAINTENANCE = true;   // ← tools/maintenance.mjs 會改這一行
-const GATE_SHA256 = 'c3942c3463562d023d449d2142dafcb6525b403004bccb0de74125a45ff0391d';
+const GATE_SHA256 = '0f1289d9b38c4ab70db54469000e0d7ecbdc654babc97a2fb8768f48180df905';
 const COOKIE = 'mg_gate';
 const MAX_AGE = 60 * 60 * 24 * 7;   // 通行證 7 天
 const ALWAYS = ['/maintenance.html', '/assets/maint/', '/assets/fonts/', '/js/vendor/gsap.min.js', '/js/vendor/matter-0.19.0.min.js','/robots.txt', '/favicon.ico'];
